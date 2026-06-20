@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="16x16"  href="favicons/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+<title>Diocese de Benguela</title>
+<style>
+/* ==========================================================================
+   1. ESTILOS GERAIS E ESTRUTURA
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: #f7f7f7;
+    color: #444;
+}
+a { text-decoration: none; color: inherit; }
+a:focus, button:focus { outline: 3px solid #ffd700; outline-offset: 3px; }
+
+header {
+    background: #765e32b7;
+    padding: 20px 15px;
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+header h1 {
+    margin: 0;
+    color: #ffd700;
+    font-size: 2.4em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.logo { height: 70px; width: auto; }
+
+/* ==========================================================================
+   2. NAVEGAÇÃO SUPERIOR (DESKTOP & MOBILE)
+   ========================================================================== */
+.nav-container {
+    background: #765e32;
+    position: relative;
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+nav ul li { position: relative; }
+nav ul li a, .menu-link {
+    display: block;
+    padding: 15px 20px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+}
+nav ul li a:hover, .menu-link:hover {
+    background: #ffd700;
+    color: #765e32;
+}
+
+/* Submenus em cascata (Desktop) */
+nav ul li ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #765e32;
+    min-width: 240px;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+nav ul li ul li ul { top: 0; left: 100%; background: #6b552c; }
+nav ul li:hover > ul { display: block; }
+nav ul li ul li:hover > ul { display: block; }
+
+.arrow {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform .3s ease;
+}
+
+/* Botão Menu Mobile */
+.menu-toggle {
+    display: none;
+    background: #6b552c;
+    color: #fff;
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   3. ÁREA DO CARROSSEL & DESTAQUES FLUTUANTES
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    display: flex;
+    height: 590px;
+    background: #000;
+    overflow: hidden;
+}
+.carousel {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform .8s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.carousel-slide {
+    min-width: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.slide-content {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+.slide-content h2 { color: #ffd700; font-size: 3em; margin: 0 0 10px 0; }
+.slide-content p { font-size: 1.4em; margin: 0; }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 5;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.carousel-btn:hover { background: #ffd700; color: #765e32; }
+.prev { left: 15px; }
+.next { right: 15px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.5);
+    display: inline-block;
+    border-radius: 50%;
+    margin: 0 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.dot.active { background: #ffd700; transform: scale(1.2); }
+
+/* Painel de Destaques Lateral */
+.destaques-overlay {
+    width: 320px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 20px;
+    box-shadow: -3px 0 15px rgba(0,0,0,0.2);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+.destaques-overlay h2 {
+    color: #765e32;
+    font-size: 1.4em;
+    margin-top: 0;
+    border-bottom: 3px solid #ffd700;
+    padding-bottom: 8px;
+}
+.destaques-wrapper {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 5px;
+    scroll-behavior: smooth;
+}
+/* Scrollbar customizada */
+.destaques-wrapper::-webkit-scrollbar { width: 6px; }
+.destaques-wrapper::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+.destaques-wrapper::-webkit-scrollbar-thumb { background: #765e3250; border-radius: 4px; }
+
+.destaques-grid { display: flex; flex-direction: column; gap: 15px; }
+.destaque-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.destaque-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+.destaque-card img { width: 100%; height: 110px; object-fit: cover; }
+.destaque-card-content { padding: 12px; }
+.destaque-card-content h3 { margin: 0 0 6px 0; font-size: 1em; color: #765e32; line-height: 1.3; }
+.destaque-card-content p { margin: 0 0 8px 0; font-size: 0.85em; color: #666; line-height: 1.4; }
+.destaque-card-content span { display: block; font-weight: bold; color: #c9a23f; font-size: 0.8em; }
+
+/* Destaque Ativo/Hoje */
+.destaque-card.hoje, .card-leitura.hoje {
+    border: 2px solid #c9a23f !important;
+    background: #fff9e6 !important;
+    box-shadow: 0 0 12px rgba(201,162,63,0.3) !important;
+}
+
+/* ==========================================================================
+   4. CONTEÚDO PRINCIPAL & ABAS DE LEITURAS
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+main h2 {
+    color: #765e32;
+    border-bottom: 3px solid #ffd700;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.tab-btn {
+    padding: 10px 25px;
+    border: none;
+    background: #e0e0e0;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+.tab-btn.active { background: #765e32; color: #fff; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+.cards-leituras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.card-leitura {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.card-leitura h4 { margin-top: 0; color: #765e32; border-bottom: 2px solid #ffd700; padding-bottom: 6px; font-size: 1.1em; }
+.card-leitura p { font-size: 0.95em; line-height: 1.6; margin: 8px 0; }
+
+footer {
+    background: #765e32;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 0.95em;
+}
+footer p { margin: 5px 0; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==========================================================================
+   5. RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+@media(max-width: 1024px) {
+    .hero-section { flex-direction: column; height: auto; }
+    .carousel { height: 450px; width: 100%; }
+    .destaques-overlay { width: 100%; box-shadow: none; border-top: 4px solid #765e32; box-sizing: border-box; }
+    .destaques-wrapper { max-height: 400px; }
+    .destaques-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); display: grid; }
+}
+
+@media(max-width: 768px) {
+    header h1 { font-size: 1.8em; }
+    .logo { height: 50px; }
+    .slide-content h2 { font-size: 2em; }
+    .slide-content p { font-size: 1.1em; }
+    
+    /* Menu Hamburguer Mobile */
+    .menu-toggle { display: block; }
+    nav ul { display: none; flex-direction: column; background: #765e32; width: 100%; }
+    nav ul.open { display: flex; }
+    
+    /* Ajuste dos Submenus no Mobile para listas verticais simples */
+    nav ul li { width: 100%; }
+    nav ul li ul { position: static; width: 100%; background: #6b552c; box-shadow: none; display: none; }
+    nav ul li ul li ul { background: #5a4724; }
+    nav ul li.open > ul { display: block; }
+    .arrow { float: right; }
+    nav ul li.open > a .arrow { transform: rotate(90deg); }
+}
+
+@media(max-width: 480px) {
+    header h1 { font-size: 1.4em; }
+    .container { padding: 15px; }
+    .tabs { flex-direction: column; gap: 5px; }
+    .destaques-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <img src="logodioce.png" alt="Logo da Diocese" class="logo">
+    <h1>Diocese de Benguela</h1>
+  </div>
+</header>
+
+<div class="nav-container">
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li class="menu-item">
+                <a href="#">Cúria <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="curia.html">A Cúria</a></li>
+                    <li><a href="#">Vigários Episcopais</a></li>
+                    <li><a href="#">Colégio dos Consultores</a></li>
+                    <li><a href="#">Conselho Presbiteral</a></li>
+                    <li><a href="#">Reitores</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Sacerdotes <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="padres/padres.html">Clero Diocesano</a></li>
+                    <li class="menu-item">
+                        <a href="#">Clero Religioso <span class="arrow"></span></a>
+                        <ul>
+                            <li><a href="padres/Missionarios_Saletinos.html">Saletinos</a></li>
+                            <li><a href="padres/Pobres_servos_Divina_Providencia.html">Calabrianos</a></li>
+                            <li><a href="padres/Missionario_Espirito_Santo.html">Espiritanos</a></li>
+                            <li><a href="padres/Salesianos_Dom_Bosco.html">Salesianos</a></li>
+                            <li><a href="padres/Agostinianos_Assunção.html">Agostinianos</a></li>
+                            <li><a href="padres/Verbo_divino.html">Verbitas</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Religiosas <span class="arrow"></span></a>
+                <ul>
+                    <li class="menu-item">
+                        <a href="#">Congregações <span class="arrow"></span></a>
+                        <ul>
+                            <li><a href="#">Catarinas</a></li>
+                            <li><a href="#">Saletinas</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#">Comunidades <span class="arrow"></span></a>
+                        <ul>
+                            <li><a href="#">Filhas de ....</a></li>
+                            <li><a href="#">Vicentinas</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Secretariados <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="#">Secretariado de Catequese</a></li>
+                    <li><a href="#">Secretariado de Liturgia</a></li>
+                    <li><a href="#">Cáritas</a></li>
+                    <li><a href="#">Pastoral Juvenil</a></li>
+                    <li><a href="#">Pastoral Familiar</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Associações <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="#">Escutismo Católico</a></li>
+                    <li><a href="#">Movimentos Marianos</a></li>
+                    <li><a href="#">Movimentos Eucarísticos</a></li>
+                    <li><a href="#">Promaica</a></li>
+                    <li><a href="#">OMP</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Instituições <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="#">Escolas Missionárias</a></li>
+                    <li><a href="#">Institutos Politécnicos</a></li>
+                    <li><a href="#">Seminários</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">Paróquias <span class="arrow"></span></a>
+                <ul>
+                    <li><a href="paroquias/paroquias-benguela-norte.html">Benguela Norte</a></li>
+                    <li><a href="paroquias/paroquias-benguela-sul.html">Benguela Sul</a></li>
+                    <li><a href="paroquias/paroquias-lobito-norte.html">Lobito Norte</a></li>
+                    <li><a href="paroquias/paroquias-lobito-sul.html">Lobito Sul</a></li>
+                    <li><a href="paroquias/paroquias-balombo-bocoio.html">Balombo e Bocoio</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<section class="hero-section">
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="carousel-slide" style="background-image:url('img/beng.png')">
+        <div class="slide-content">
+          <h2>Bem-vindo à Diocese</h2>
+          <p>Uma Igreja viva ao serviço da fé</p>
+        </div>
+      </div>
+      <div class="carousel-slide" style="background-image:url('img/beng02.png')">
+        <div class="slide-content">
+          <h2>Tudo posso naquele que me fortalece</h2>
+          <p>Pastorais e movimentos</p>
+        </div>
+      </div>
+      <div class="carousel-slide" style="background-image:url('img/beng03.png')">
+        <div class="slide-content">
+          <h2>Centro Sócio Pastoral</h2>
+          <p>A sua partilha sustenta a missão</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn prev" aria-label="Slide anterior">&#10094;</button>
+    <button class="carousel-btn next" aria-label="Próximo slide">&#10095;</button>
+    <div class="carousel-dots"></div>
+  </div>
+
+  <section class="destaques-overlay">
+    <h2>Destaques da Semana</h2>
+    <div class="destaques-wrapper">
+        <div class="destaques-grid">
+          
+          <div class="destaque-card" data-date="2026-06-15">
+            <img src="destaques/Bispo de Benguela Dom Jaca.png" alt="Conselho Presbiteral">
+            <div class="destaque-card-content">
+              <h3>Reunião do Conselho Presbiteral</h3>
+              <p>Sessão ordinária no Paço Episcopal presidida por Dom Jaca para balanço do primeiro semestre.</p>
+              <span>Segunda-feira, 15 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-16">
+            <img src="destaques/Centro medico.png" alt="Centro Médico da Catumbela">
+            <div class="destaque-card-content">
+              <h3>Inquérito Tecnológico na Catumbela</h3>
+              <p>Equipa diocesana realiza diagnóstico e aplicação de inquéritos sobre a informatização e infraestrutura de rede do Centro Médico.</p>
+              <span>Terça-feira, 16 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-17">
+            <img src="destaques/Missão de fatima.png" alt="Missão de Fátima Bocoio">
+            <div class="destaque-card-content">
+              <h3>Encontro Intersetorial no Bocoio</h3>
+              <p>Pe. Sabino Bambi reúne-se com as comunidades rurais da Vila do Bocoio para avaliar o andamento das pastorais sociais.</p>
+              <span>Quarta-feira, 17 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-18">
+            <img src="destaques/santuario da cankunja.png" alt="Santuário de Kakundja">
+            <div class="destaque-card-content">
+              <h3>Peregrinação de Oração em Kakundja</h3>
+              <p>Santuário de Nossa Senhora da Assunção recebe fiéis orientados pelo Reitor Pe. Daniel Bento Laura.</p>
+              <span>Quinta-feira, 18 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-19">
+            <img src="destaques/paroquia do Balombo.png" alt="Paróquia do Balombo">
+            <div class="destaque-card-content">
+              <h3>Formação de Catequistas no Balombo</h3>
+              <p>Paróquia Santa Teresinha do Menino Jesus inicia ciclo de formação litúrgica coordenado pelo Pe. Ricardo Januário.</p>
+              <span>Sexta-feira, 19 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-20">
+            <img src="destaques/Congresso da Promaica.png" alt="Encontro Promaica">
+            <div class="destaque-card-content">
+              <h3>Assembleia da Promaica</h3>
+              <p>Direção diocesana reúne-se na paróquia de Nossa Senhora dos Navegantes com delegadas das vigararias.</p>
+              <span>Sábado, 20 de Junho de 2026</span>
+            </div>
+          </div>
+
+          <div class="destaque-card" data-date="2026-06-21">
+            <img src="destaques/Missa dominical na sé catedral.png" alt="Missa Sé Catedral">
+            <div class="destaque-card-content">
+              <h3>Missa Dominical Solene</h3>
+              <p>Celebração da Eucaristia na Sé Catedral de Benguela transmitida para as comunidades sem sacerdote.</p>
+              <span>Domingo, 21 de Junho de 2026, às 09h30</span>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </section>
+</section>
+
+<main class="container" id="inicio">
+    <section id="leituras">
+        <h2>Leituras da Semana</h2>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event,'pt')">Hoje</button>
+            <button class="tab-btn" onclick="openTab(event,'semana')">Semana Completa</button>
+            <button class="tab-btn" onclick="openTab(event,'umb')">Umbundu</button>
+        </div>
+
+        <div id="pt" class="tab-content active">
+            <div class="cards-leituras" id="leitura-hoje">
+                </div>
+        </div>
+
+        <div id="semana" class="tab-content">
+            <div class="cards-leituras">
+                <div class="card-leitura" data-dia="segunda">
+                    <h4>📅 Segunda-feira</h4>
+                    <p><strong>Leitura I:</strong> 1 João 2,22-28</p>
+                    <p><strong>Salmo:</strong> Sl 97 (98)</p>
+                    <p><strong>Evangelho:</strong> João 1,19-28</p>
+                </div>
+                <div class="card-leitura" data-dia="terca">
+                    <h4>📅 Terça-feira</h4>
+                    <p><strong>Leitura I:</strong> 1 João 2,29 – 3,6</p>
+                    <p><strong>Salmo:</strong> Sl 97 (98)</p>
+                    <p><strong>Evangelho:</strong> João 1,29-34</p>
+                </div>
+                <div class="card-leitura" data-dia="quarta">
+                    <h4>📅 Quarta-feira</h4>
+                    <p><strong>Leitura I:</strong> 1 João 3,7-10</p>
+                    <p><strong>Salmo:</strong> Sl 97 (98)</p>
+                    <p><strong>Evangelho:</strong> João 1,35-42</p>
+                </div>
+                <div class="card-leitura" data-dia="quinta">
+                    <h4>📅 Quinta-feira</h4>
+                    <p><strong>Leitura I:</strong> Números 6,22-27</p>
+                    <p><strong>Salmo:</strong> Sl 66 (67), 2-3.5.6.8</p>
+                    <p><strong>Leitura II:</strong> Gálatas 4,4-7</p>
+                    <p><strong>Evangelho:</strong> Lucas 2,16-21</p>
+                </div>
+                <div class="card-leitura" data-dia="sexta">
+                    <h4>📅 Sexta-feira</h4>
+                    <p><strong>Leitura I:</strong> 1 João 5,5-13</p>
+                    <p><strong>Salmo:</strong> Sl 147</p>
+                    <p><strong>Evangelho:</strong> João 1,29-34</p>
+                </div>
+                <div class="card-leitura" data-dia="sabado">
+                    <h4>📅 Sábado</h4>
+                    <p><strong>Leitura I:</strong> 1 João 5,14-21</p>
+                    <p><strong>Salmo:</strong> Sl 149</p>
+                    <p><strong>Evangelho:</strong> João 2,1-11</p>
+                </div>
+                <div class="card-leitura" data-dia="domingo">
+                    <h4>📅 Domingo</h4>
+                    <p><strong>Leitura I:</strong> Isaías 60,1-6</p>
+                    <p><strong>Salmo:</strong> Sl 71 (72)</p>
+                    <p><strong>Leitura II:</strong> Efésios 3,2-3a.5-6</p>
+                    <p><strong>Evangelho:</strong> Mateus 2,1-12</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="umb" class="tab-content">
+            <div class="cards-leituras" id="semana-umb">
+                </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+    <p>&copy; 2026 Diocese de Benguela</p>
+</footer>
+
+<script>
+/* ==========================================================================
+   CARROSSEL PRINCIPAL
+   ========================================================================== */
+const track = document.querySelector('.carousel-track');
+const slides = document.querySelectorAll('.carousel-slide');
+const dotsContainer = document.querySelector('.carousel-dots');
+let index = 0;
+let carouselInterval;
+
+slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+});
+const dots = document.querySelectorAll('.dot');
+
+function goTo(i) {
+    index = i;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach(d => d.classList.remove('active'));
+    dots[index].classList.add('active');
+}
+
+function startCarousel() {
+    carouselInterval = setInterval(() => goTo((index + 1) % slides.length), 5000);
+}
+function stopCarousel() { clearInterval(carouselInterval); }
+
+document.querySelector('.next').onclick = () => { stopCarousel(); goTo((index + 1) % slides.length); startCarousel(); };
+document.querySelector('.prev').onclick = () => { stopCarousel(); goTo((index - 1 + slides.length) % slides.length); startCarousel(); };
+
+startCarousel();
+
+/* ==========================================================================
+   SISTEMA DE ABAS (TABS)
+   ========================================================================== */
+function openTab(evt, tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+
+    if (tabId === "umb") { gerarUmbundu(); }
+}
+
+/* ==========================================================================
+   MENU MULTINÍVEL RESPONSIVO (CORRIGIDO)
+   ========================================================================== */
+const menuBtn = document.querySelector(".menu-toggle");
+const menuList = document.querySelector("nav ul");
+
+menuBtn.addEventListener("click", () => {
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", !expanded);
+    menuList.classList.toggle("open");
+});
+
+document.querySelectorAll("nav ul li > a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        const submenu = this.nextElementSibling;
+        if (submenu && submenu.tagName === "UL") {
+            e.preventDefault();
+            const parentLi = this.parentElement;
+            
+            if(window.innerWidth <= 768) {
+                parentLi.classList.toggle("open");
+            }
+        }
+    });
+});
+
+document.addEventListener("click", function(e) {
+    const navContainer = document.querySelector(".nav-container");
+    if (!navContainer.contains(e.target)) {
+        document.querySelectorAll("nav ul li").forEach(i => i.classList.remove("open"));
+        menuList.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+    }
+});
+
+/* ==========================================================================
+   GESTOR LITÚRGICO (DETECÇÃO DO DIA & CLONAGEM)
+   ========================================================================== */
+const diasSemana = ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"];
+
+function inicializarLeituras() {
+    const hojeIndex = new Date().getDay();
+    const diaHoje = diasSemana[hojeIndex];
+
+    const cardsSemana = document.querySelectorAll("#semana .card-leitura");
+    const containerHoje = document.getElementById("leitura-hoje");
+    
+    containerHoje.innerHTML = "";
+
+    cardsSemana.forEach(card => {
+        if (card.dataset.dia === diaHoje) {
+            card.classList.add("hoje");
+            const clone = card.cloneNode(true);
+            containerHoje.appendChild(clone);
+        }
+    });
+}
+
+/* ==========================================================================
+   TRADUÇÃO DINÂMICA: UMBUNDU
+   ========================================================================== */
+const traducaoUmbundu = {
+    "Segunda-feira": "Etandi", "Terça-feira": "Etatu", "Quarta-feira": "Etano",
+    "Quinta-feira": "Etanu", "Sexta-feira": "Etandatu", "Sábado": "Esabatu", "Domingo": "Sande",
+    "Leitura I:": "Okulya k’Etandi:", "Leitura II:": "Okulya k’Ovali:", "Salmo:": "Salmo:", "Evangelho:": "Evangelyo:"
+};
+
+function gerarUmbundu() {
+    const origem = document.querySelector("#semana .cards-leituras");
+    const destino = document.getElementById("semana-umb");
+    if (!origem || !destino) return;
+
+    destino.innerHTML = "";
+    const hojeIndex = new Date().getDay();
+    const diaHoje = diasSemana[hojeIndex];
+
+    origem.querySelectorAll(".card-leitura").forEach(card => {
+        let html = card.innerHTML;
+        for (let pt in traducaoUmbundu) {
+            html = html.replaceAll(pt, traducaoUmbundu[pt]);
+        }
+        const novo = document.createElement("div");
+        novo.className = "card-leitura";
+        if (card.dataset.dia === diaHoje) novo.classList.add("hoje");
+        novo.innerHTML = html;
+        destino.appendChild(novo);
+    });
+}
+
+/* ==========================================================================
+   GEOFOCUS: DESTAQUES DA SEMANA AUTOMÁTICOS (CORRIGIDO PARA JUNHO DE 2026)
+   ========================================================================== */
+function processarDestaques() {
+    const cards = document.querySelectorAll(".destaque-card");
+    const hoje = new Date();
+    hoje.setHours(0,0,0,0);
+    let proximoEvento = null;
+
+    cards.forEach(card => {
+        const dataStr = card.dataset.date;
+        if (!dataStr) return;
+
+        const dataEvento = new Date(dataStr);
+        dataEvento.setHours(0,0,0,0);
+
+        if (dataEvento.getTime() === hoje.getTime()) {
+            card.classList.add("hoje");
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            proximoEvento = null;
+        }
+        if (dataEvento > hoje && !proximoEvento) {
+            proximoEvento = card;
+        }
+    });
+
+    if (!document.querySelector(".destaque-card.hoje") && proximoEvento) {
+        proximoEvento.classList.add("hoje");
+        proximoEvento.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    inicializarLeituras();
+    processarDestaques();
+});
+</script>
+</body>
+</html>

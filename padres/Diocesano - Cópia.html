@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padres Diocesano</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+:root{
+    --principal:#765e32;
+    --secundaria:#ffd700;
+    --verde:#2e7d32;
+    --fundo:#f4f4f4;
+}
+
+/* ================= BASE ================= */
+body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:var(--fundo);
+    color:#333;
+    scroll-behavior:smooth; /* scroll suave */
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,#5c4726,#8b6a35);
+    padding:26px 15px;
+    text-align:center;
+}
+header h1{
+    margin:0;
+    color:var(--secundaria);
+}
+a{
+    color:#ffd700;
+    margin:0;
+    text-decoration-line: none;
+}
+header p{
+    margin-top:6px;
+    color:#fff;
+    font-style:italic;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+}
+
+/* ================= TÍTULO ================= */
+.container h2{
+    text-align:center;
+    color:var(--principal);
+    border-bottom:3px solid var(--secundaria);
+    padding-bottom:8px;
+}
+
+/* ================= PESQUISA ================= */
+.pesquisa-box{
+    max-width:480px;
+    margin:30px auto 35px;
+}
+.pesquisa-box input{
+    width:100%;
+    padding:15px 22px;
+    border-radius:50px;
+    border:2px solid var(--principal);
+    font-size:16px;
+}
+.pesquisa-box input:focus{
+    outline:none;
+    border-color:var(--secundaria);
+}
+
+/* ================= GRID ================= */
+.grid-padres{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:26px;
+
+    max-height:65vh;     /* altura fixa */
+    overflow-y:auto;     /* scroll interno */
+    overflow-x:hidden;
+
+    padding-right:10px;
+}
+
+
+/* Scroll personalizado */
+.grid-padres::-webkit-scrollbar{
+    width:8px;
+}
+.grid-padres::-webkit-scrollbar-thumb{
+    background:var(--principal);
+    border-radius:10px;
+}
+.grid-padres::-webkit-scrollbar-track{
+    background:#eee;
+}
+
+/* ================= CARD ================= */
+.card-padre{
+    background:#fafafa;
+    border-radius:14px;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);
+    padding:22px 18px;
+    text-align:center;
+    transition:.3s;
+}
+.card-padre:hover{
+    transform:translateY(-5px);
+}
+
+/* ÍCONE PERFIL */
+.avatar{
+    width:90px;
+    height:90px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#9c7a3a,#765e32);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:#ffffff; /* ÍCONE BRANCO */
+}
+
+
+/* TEXTO */
+.nome{
+    color:var(--principal);
+    margin:6px 0 4px;
+}
+.funcao{
+    color:var(--verde);
+    font-weight:bold;
+    margin-bottom:6px;
+}
+.paroquia{
+    font-size:.95em;
+}
+
+/* DESTAQUE PESQUISA */
+.destaque{
+    background:var(--secundaria);
+    color:var(--principal);
+    padding:2px 5px;
+    border-radius:4px;
+}
+
+/* SEM RESULTADO */
+#nenhumResultado{
+    display:none;
+    text-align:center;
+    color:#999;
+    font-size:1.1em;
+    margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--principal);
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    margin-top:40px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:600px){
+    .container{
+        padding:20px;
+    }
+    .grid-padres{
+        max-height:none; /* sem limite no mobile */
+    }
+}
+
+html, body{
+    height:100%;
+    overflow-y:auto;   /* scroll geral activo */
+}
+
+/* ================= PAGINAÇÃO ================= */
+.paginacao{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.paginacao button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:var(--principal);
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.paginacao button.active{
+    background:var(--secundaria);
+    color:var(--principal);
+}
+
+.paginacao button:hover{
+    opacity:.85;
+}
+@media (max-width: 600px){
+    .pesquisa-box{
+         max-width:70%;
+        margin:15px auto 25px;
+    }
+
+    #pesquisaParoquia{
+        font-size:15px;
+        padding:14px 16px;
+        border-radius:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1><a href="../index.html">Sacerdotes Diocesano</a></h1>
+    <p>acerdotes Diocesano</p>
+</header>
+
+<main class="container">
+
+<h2>acerdotes Diocesano</h2>
+
+<div class="pesquisa-box">
+    <input 
+        type="text" 
+        id="pesquisa" 
+        placeholder="Pesquisar padre pelo nome..."
+        onkeyup="filtrarPadres()"
+    >
+</div>
+
+<p id="nenhumResultado">❌ Nenhum padre encontrado</p>
+
+<section class="grid-padres">
+
+    <section class="grid-padres" id="listaPadres">
+        <div class="paginacao" id="paginacao"></div>
+
+    <!-- Padres gerados automaticamente -->
+</section>
+
+
+</section>
+</main>
+
+<footer>
+  <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+<p>&copy; 2025 Diocese de Benguela</p>
+</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const POR_PAGINA = 253;
+let paginaAtual = 1;
+let listaFiltrada = [];
+
+/* ================= LISTA DE SACERDOTES ================= */
+const padres = [
+  { nome:"Dom António Francisco Jaca ", funcao:"Bispo",paroquia:"" },   
+ 
+ { nome:" 1.	Pe. Feliciano Palanga –", funcao:"Pároco e Vig. Geral",paroquia:"" }, 
+{ nome:"2.	Pe. Alberto Soma Menezes ",–funcao:" Vig. Sé ",paroquia:"" }, 
+{ nome:"4.	Pe. Tito Kamati Ngungu –", funcao:"Chanceler e V. Sé",paroquia:"" }, 
+{ nome:"5.	Pe. Áurio Eridson da Graça", – funcao:"Secr do Prelado",paroquia:"" }, 
+{ nome:"6.	Pe. Miguel Sondjamba – ",funcao:"Pároco V. Divino ",paroquia:"" },    
+{ nome:"7.	Pe. Gomes Nunda -", funcao:"Reitor ",paroquia:"" }, 
+{ nome:"8.	Pe. Amadeu Rafael Dungo ",– funcao:"Pref. Estudos ",paroquia:"" }, 
+{ nome:"9.	Pe. Evaristo Tchivimbi Segunda", –funcao:" Ecónomo",paroquia:"" }, 
+{ nome:"10.	Diác. Manuel Pelembi –", funcao:"Prefeito de Disciplina",paroquia:"" }, 
+{ nome:"11.	Pe. Raimundo Quintas Alberto", –funcao:" Pároco ",paroquia:"" }, 
+{ nome:"12.	Pe. Vasco Joaquim da Silva –", funcao:"Vig. Paroquial ",paroquia:"" }, 
+{ nome:"13.	Pe. Agostinho Filipe – ",funcao:"Capelão do HGB",paroquia:"" }, 
+{ nome:"14.	Pe. Quintino Kandandji – ",funcao:"Vice Capelão",paroquia:"" }, 
+{ nome:"15.	Pe. António Pedro Amândio ",–funcao:" Pároco ",paroquia:"" }, 
+{ nome:"16.	Pe. José Jamba Jongolo Domingos", –funcao:" V. Paroq.",paroquia:"" }, 
+{ nome:"17.	Pe. Domingos Kaloya – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"18.	Pe. Hermenegildo Domingos Kambiyete –", funcao:"v. p",paroquia:"" }, 
+{ nome:"19.	Pe. Horário Pedro Manuel – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"20.	Pe. Juan Francisco Mindence Gomes ", – funcao:"Pároco",paroquia:"" }, 
+{ nome:"21.	Pe. David Kahindo Fama – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"22.	Pe. Jorge Pinto Sukumula – ",funcao:"Pároco",paroquia:"" }, 
+{ nome:"23.	Pe. Marcelino Pedro Cambungue –", funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"24.	Pe. Bantu Mendonça Sayla - ",funcao:"Director ",paroquia:"" }, 
+{ nome:"25.	Pe. Zeferino Dulu Capoco – ",funcao:"Porta-Voz da Diocese",paroquia:"" }, 
+{ nome:"26.	Pe. Nzunzi Bavenga Ricardo –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"27.	Pe. João Dinis Gudion Sankulu ",–funcao:" Vig Paroq",paroquia:"" }, 
+{ nome:"28.	Pe. Kifinamene Matondo Kwazambi Hermani", funcao:"",paroquia:"" }, 
+{ nome:"29.	Pe. Manuel Lino Aguiar",funcao:"",paroquia:"" }, 
+{ nome:"30.	Pe. Arnaldo Joaquim Diogo António ",–funcao:" Formador ",paroquia:"" },   
+{ nome:"31.	Pe. Gabriel Domingos António – ",funcao:"Formador",paroquia:"" },  
+{ nome:"32.	Pe. Eduardo Bento –", funcao:"Dir. da Cáritas ",paroquia:"" }, 
+{ nome:"33.	Pe. Pedro Vasco Jamba - ",funcao:"",paroquia:"" },  
+{ nome:"34.	Pe. Manuel Maquete Tchikolomwenho", –funcao:" Pároco ",paroquia:"" }, 
+{ nome:"35.	Pe. Alberto Sombo ",–funcao:" Vig.Paroq",paroquia:"" }, 
+{ nome:"36.	Pe. Tomás Ndumbo – ",funcao:"Pároco",paroquia:"" }, 
+{ nome:"37.	Pe. Fernando Rufino Dombe – ",funcao:"Vig. Par.",paroquia:"" }, 
+{ nome:"38.	Pe. Bernardino Muteka Ndjai Ngelenge ",–funcao:" V. Par",paroquia:"" }, 
+{ nome:"39.	Pe. José Tchimuku – ",funcao:"Pároco",paroquia:"" }, 
+{ nome:"40.	Pe. Rogério Tadeu Lukunde –",funcao:" Vig. Paroq.",paroquia:"" }, 
+{ nome:"41.	Pe. Adriano Candeeiro – ",funcao:"Pároco",paroquia:"" }, 
+{ nome:"42.	Pe. Rafael Ninguluka – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"43.	Pe. Júlio Jorge Kamõli – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"44.	Pe. Lino Tanga – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"45.	Pe. Mário Catumbela Mateus –", funcao:"vig paroquial",paroquia:"" }, 
+{ nome:"46.	Pe. Hilário Tchikanalo -", funcao:"Vig paroquial",paroquia:"" }, 
+{ nome:"47.	Pe. Jesus Évora da Silva –",funcao:" Vig paroquial",paroquia:"" }, 
+{ nome:"48.	Pe. Martinho Kavaya – ",funcao:"Vig Episc para o Clero",paroquia:"" }, 
+{ nome:"49.	Pe. Florindo Quessongo Ngumbe –", funcao:"Pároco ",paroquia:"" }, 
+{ nome:"50.	Pe. Armando Calei - ",funcao:"Vig paroquial",paroquia:"" }, 
+{ nome:"51.	Pe. Raimundo Jacinto Mundinda -",funcao:" vig paroquial",paroquia:"" }, 
+{ nome:"52.	Pe. Venâncio Javela – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"53.	Pe. Cosme Etchimba – ",funcao:"Vig paroquial ",paroquia:"" }, 
+{ nome:"54.	Pe. Paulino Kambiyete –", funcao:"Pároco ",paroquia:"" }, 
+{ nome:"55.	Pe. Cirilo de Nazaré - ",funcao:"Vig paroquial",paroquia:"" }, 
+{ nome:"56.	Diác. Paulo Mota Tonico Manuel",uncao:"",paroquia:"" },
+{ nome:"57.	Pe. Gabriel Pomba – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"58.	Pe. Gabriel Marcos - ",funcao:"Vig paroquial",paroquia:"" }, 
+{ nome:"59.	Pe. Dâmaso Liberal Wimbo Cangundo – ",funcao:"Cerimon ",paroquia:"" }, 
+{ nome:"60.	Pe. José Mundjanga – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"61.	Pe. António João Ngonga Mário ",funcao:" - Vig paroquial",paroquia:"" }, 
+{ nome:"62.	Pe. Hermenegildo Pereira Pedro ",funcao:"- Vig paroquial",paroquia:"" }, 
+{ nome:"63.	Pe. Justino Filipe Kapengwe ",funcao:"– Pároco ",paroquia:"" }, 
+{ nome:"64.	Pe. João Baptista Mundjanga ",funcao:"– Vig. Paroquial",paroquia:"" }, 
+{ nome:"65.	Pe. Graciano Katchapulula",funcao:"",paroquia:"" }, 
+{ nome:"66.	Pe. Miguel Kapembe Kangwe ",funcao:"– Pároco ",paroquia:"" }, 
+{ nome:"67.	Pe. Domingos Graciano Kakepa ",funcao:"– Vig. Paroquial",paroquia:"" }, 
+{ nome:"68.	Pe. Zeferio João Alfredo ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"69.	Pe. Sebastião Tchipinda ",funcao:"– Vig. Par",paroquia:"" }, 
+{ nome:"70.	Pe. Abraão Vasco Dulo Lweyo ",funcao:"– Vig. Par",paroquia:"" }, 
+{ nome:"71.	Pe. Didier Bando Ntanga ",funcao:"– Pároco ",paroquia:"" }, 
+{ nome:"72.	Pe. Valeriano Tchitali Kanjila", funcao:"– Vig. Par",paroquia:"" }, 
+{ nome:"73.	Pe. José Adolfo Ukweyeka – ",funcao:"Adm. Paroquial",paroquia:"" }, 
+{ nome:"74.	Pe. Evaristo Tchivimbi Segunda ",funcao:"– Colab. Pastoral",paroquia:"" }, 
+{ nome:"75.	Diác. António Pelembi Manuel", funcao:"",paroquia:"" }, 
+{ nome:"76.	Pe. José Inácio Hilieheke ",–funcao:" Pároco ",paroquia:"" }, 
+{ nome:"77.	Pe. Domingos Katanganha ",–funcao:" Vig. Par",paroquia:"" }, 
+{ nome:"78.	Pe. Benedito Kangueno – ",funcao:"Vig. Par",paroquia:"" }, 
+{ nome:"79.	Pe. João Kasuki –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"80.	Pe. Valentino Jamba ",–funcao:" Vig. Paroquial ",paroquia:"" }, 
+{ nome:"81.	Diác. Elias Bongue Tchike",funcao:"",paroquia:"" }, 
+{ nome:"82.	Pe. Domingos Visimilo – ",funcao:"Pároco",paroquia:"" },  
+{ nome:"83.	Pe. Pedro Hoka  - ",funcao:"Colaborador ",paroquia:"" }, 
+{ nome:"84.	Pe. Manuel Abel do Santos ",–funcao:" Pároco ",paroquia:"" }, 
+{ nome:"85.	Pe. João Muhanda – ",funcao:"Vig. Paroquial ",paroquia:"" }, 
+{ nome:"86.	Pe. Mateus Waya –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"87.	Pe. Barnabé Munda –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"88.	Pe. Clementino Tiago Lupili ",–funcao:" Vig. Paroquial ",paroquia:"" }, 
+{ nome:"89.	Diac. Eugénio Francisco Kanombo", funcao:"",paroquia:"" }, 
+{ nome:"90.	Pe. Pedro Kakulu Wambu –",funcao:" Pároco",paroquia:"" }, 
+{ nome:"91.	Pe. Miguel Pequenino  –", funcao:"Vig. Paroquial",paroquia:"" },  
+{ nome:"92.	Pe. Paulo Domingos – ",funcao:"Vig. Paroquial ",paroquia:"" }, 
+{ nome:"93.	Pe. Adriano Cossengue Mutali Kassima ",–funcao:" Vig. Par.",paroquia:"" }, 
+{ nome:"94.	Pe. Pedro Gabriel Tchombela – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"95.	Pe. Gabriel José Mussungu – ",funcao:"Vig. Par",paroquia:"" }, 
+{ nome:"96.	Pe. José Tchimbuto Tchitetele Gonçalves ",–funcao:" Vig. Par",paroquia:"" }, 
+{ nome:"97.	Pe. João Gonçalves Ndele – ",funcao:"Pároco ",paroquia:"" }, 
+{ nome:"98.	Pe. Isaac Kapoko Sambanda –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"99.	Pe. Alberto João Baptista Guilherme –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"100.	Pe. Jaime Catumbela Mbume –",funcao:" Vig. Paroquial ",paroquia:"" }, 
+{ nome:"101.	Diác. Eugénio Caterça Cavaco", funcao:"",paroquia:"" }, 
+{ nome:"102.	Pe. Daniel Tanda ",funcao:"",paroquia:"" }, 
+{ nome:"103.	Pe. Rafael Jamba ",–funcao:" Pároco",paroquia:"" },  
+{ nome:"104.	Pe. Albino Segunda –",funcao:" Vig. Paroquial ",paroquia:"" }, 
+{ nome:"105.	Diác. Alexandre Calepa Dulo Katiavala",funcao:"",paroquia:"" }, 
+{ nome:"106.	Pe. José Brinco –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"107.	Pe. Moisés João Tchilumbu –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"108.	Pe. Eugénio Uhumwe Wango – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"109.	Pe. Sebastião Mandandji –",funcao:" Pároco",paroquia:"" },  
+{ nome:"110.	Pe. José Chico – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"111.	Pe. Quintino Kalianguila",funcao:"",paroquia:"" }, 
+{ nome:"112.	Pe. João António Kwanza Manheke –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"113.	Pe. Altino Vendelino de Carvalho Chilanda –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"114.	Pe. Evaristo Manuel Tchinene – –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"115.	Diac. João Baptista José",funcao:"",paroquia:"" }, 
+{ nome:"116.	Pe. Raul Kanivete ",funcao:"–Pároco ",paroquia:"" }, 
+{ nome:"117.	Pe.  Tomás Candieiro –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"118.	Pe. Daniel Tanda ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"119.	Pe. Francisco Matias ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"120.	Pe. José Adriano Ukwatchateli ",funcao:"– Vig. Paroquial",paroquia:"" }, 
+{ nome:"121.	Pe. Belchior do Rósario Loya e Supuile –",funcao:" Vig. Paroq.",paroquia:"" }, 
+{ nome:"122.	Pe. Geraldo Kalemessa –",funcao:" Pároco",paroquia:"" }, 
+{ nome:"123.	Pe. Domingos Correia Camati ",funcao:"– Vig. Paroquial",paroquia:"" }, 
+{ nome:"124.	Pe. Francisco André Dias –",funcao:" Pároco",paroquia:"" }, 
+{ nome:"125.	Pe. João Francisco Lourenço ",–funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"126.	Pe. Venâncio Branco – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"127.	Pe. Bonifácio Tchimboto ",–funcao:" Pároco",paroquia:"" }, 
+{ nome:"128.	Pe. Alberto Ilídio Capewa Quintas–",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"129.	Pe. Manuel Maurício Tchingalule –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"130.	Pe. António Tchingui –",funcao:" Pároco",paroquia:"" }, 
+{ nome:"131.	Pe. Tiago Kassoma – ",funcao:"Vig. Paroquial",paroquia:"" }, 
+{ nome:"132.	Pe. Domingos Dinis – ",funcao:"Pároco",paroquia:"" }, 
+{ nome:"133.	Pe. Lino Manuel Kessongo ",–funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"134.	Pe. Bernardino Lunga Pernazão ",funcao:"– Vig. Paroquial",paroquia:"" }, 
+{ nome:"135.	Pe. Amadeu Ngula –",funcao:" Pároco",paroquia:"" }, 
+{ nome:"136.	Pe. Higino Baptista Cumandala ",–funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"137.	Pedro Kanuela Calondo ",–funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"138.	Pe. Geraldo Amândio Ngunga ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"139.	Pe. António Lilunga  Tchivava –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"140.	Pe. Ricardo da Silva Januário ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"141.	Pe. Paulo Hassumba –",funcao:" Vigário paroquial",paroquia:"" }, 
+{ nome:"142.	Pe. Alfredo Candimba Carlos Grega –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"143.	Pe. Inácio Lucunde Kamati –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"144.	Pe. Teodoro Kamati – ",funcao:"Vigário paroquial",paroquia:"" },  
+{ nome:"145.	Pe. Abel Ñgala Mwelehombo –",funcao:" Pároco ",paroquia:"" }, 
+{ nome:"146.	Pe. Faustino Felo – ",funcao:"Vigário Paroquial",paroquia:"" }, 
+{ nome:"147.	Pe. António dos Santos Estêvão –",funcao:" Vig. Paroquial",paroquia:"" }, 
+{ nome:"148.	Pe. Sabino André Lukamba Bambi –",funcao:" Pároco",paroquia:"" },  
+{ nome:"149.	Pe. Alberto Kapitango  -",funcao:" Vigário paroquial",paroquia:"" }, 
+{ nome:"150.	Barlolomeu Dumbo Joaquim Calule ",–funcao:" Vig. Paroq",paroquia:"" }, 
+{ nome:"151.	Pe. Manuel Kalemba ",–funcao:" Pároco ",paroquia:"" }, 
+{ nome:"152.	Pe. Pedro Kandongo Soma –",funcao:" Vig. Paroquial ",paroquia:"" }, 
+{ nome:"153.	Pe. Daniel Bento Laura – ",funcao:"Reitor do Santuário",paroquia:"" }, 
+{ nome:"154.	Pe. Domingos Manuel Celestino ",funcao:"– Vice Reitor ",paroquia:"" }, 
+{ nome:"155.	Pe. Zacarias Katchindele Cunha ",funcao:"– Pároco",paroquia:"" }, 
+{ nome:"156.	Diác. Evaristo Adriano Ndjai", funcao:"",paroquia:"" }, 
+{ nome:"157.	Pe. Pedro Puto ", funcao:"",paroquia:"" },
+{ nome:"158.	Pe. Fernando Hosi Faustino ", funcao:"",paroquia:"" }
+
+
+
+// Isso substitui ou adiciona o HTML interno
+// container.innerHTML += '<p>Parágrafo criado com innerHTML.</p>';
+
+{ nome:"1.	Pe. Abílio Jamba Magrina ", funcao:"",paroquia:"" },
+{ nome:"2.	Pe. Ezequiel Faria ", funcao:"",paroquia:"" },
+{ nome:"3.	Pe. Cesário Bambi Francisco ", funcao:"",paroquia:"" },
+{ nome:"4.	Pe. Domngos Reinaldo Bento", funcao:"",paroquia:"" },
+{ nome:"5.	Pe. Dário Félix Sofulano Manjombe", funcao:"",paroquia:"" },
+{ nome:"6.	Pe. Luciano Calado Bastos", funcao:"",paroquia:"" },
+{ nome:"7.	Pe. Pedro Lufune", funcao:"",paroquia:"" },
+{ nome:"8.	Pe. Augusto Albino Mussinda", funcao:"",paroquia:"" },
+{ nome:"9.	Pe. Daniel Ngungui de Kanhama", funcao:"",paroquia:"" },
+{ nome:"10.	Pe. Samuel de Jesus", funcao:"",paroquia:"" },
+{ nome:"11.	Pe. Manuel Kalitoco Waya Adão", funcao:"",paroquia:"" },
+{ nome:"12.	Pe. Amadeu Palanga Noveno", funcao:"",paroquia:"" },
+{ nome:"13.	Pe. Evaristo Severino Kateve", funcao:"",paroquia:"" },
+{ nome:"14.	Pe. Filipe Duarte Sapengue", funcao:"",paroquia:"" },
+{ nome:"15.	Pe. Carlos Avelino Sahaxi Muhanda", funcao:"",paroquia:"" },
+{ nome:"16.	Pe. Pedro Camenhe José", funcao:"",paroquia:"" },
+{ nome:"17.	Pe. José Nunda Tchilumbu", funcao:"",paroquia:"" },
+{ nome:"18.	Pe. Daniel Tchimwenho", funcao:"",paroquia:"" },
+{ nome:"19.	Pe. Martinho Kavipa Kanivete", funcao:"",paroquia:"" },
+{ nome:"20.	Pe. Filipe Justino Sakupalika Caminguenge", funcao:"",paroquia:"" },
+{ nome:"21.	Pe. Ezequiel Kapupa", funcao:"",paroquia:"" },
+{ nome:"22.	Pe. João Prego", funcao:"",paroquia:"" },
+{ nome:"23.	Pe. João Ndele", funcao:"",paroquia:"" },
+{ nome:"24.	Pe. José Francisco Tomás", funcao:"",paroquia:"" },
+{ nome:"25.	Pe. Francisco Alexandre Domingos", funcao:"",paroquia:"" },
+{ nome:"26.	Pe. Agostinho Sebastião Watela", funcao:"",paroquia:"" },
+{ nome:"27.	Pe. Gabriel da Paz Ulundu", funcao:"",paroquia:"" },
+{ nome:"28.	Pe. Higino Tchikola", funcao:"",paroquia:"" },
+{ nome:"29.	Pe. Alfredo dos Santos Soares", funcao:"",paroquia:"" },
+{ nome:"30.	Pe. Geraldo Mário Kanjala", funcao:"",paroquia:"" },
+{ nome:"31.	Pe. Pelágio Faz Tomás", funcao:"",paroquia:"" },
+{ nome:"32.	Pe. Raimundo Mangens", funcao:"",paroquia:"" },
+{ nome:"33.	Pe. José Kamutali Tomás", funcao:"",paroquia:"" },
+{ nome:"34.	Pe. António Manuel A. Hombo", funcao:"",paroquia:"" },
+{ nome:"35.	Pe. João Ulundu Kasoko", funcao:"",paroquia:"" },
+{ nome:"36.	Pe. Albino Kamati", funcao:"",paroquia:"" },
+{ nome:"37.	Pe. Custódio Leonardo Hanga", funcao:"",paroquia:"" },
+{ nome:"38.	Pe. Fernando Bassola António Ngongo", funcao:"",paroquia:"" },
+{ nome:"39.	Pe. Quirino Cândido Sapalo", funcao:"",paroquia:"" },
+{ nome:"40.	Pe. Constantino Hembe", funcao:"",paroquia:"" },
+{ nome:"41.	Pe. Miguel Ndunde", funcao:"",paroquia:"" },
+{ nome:"42.	Pe. Leonardo Kamoso", funcao:"",paroquia:"" },
+{ nome:"43.	Pe. Cipriano Praia", funcao:"",paroquia:"" },
+{ nome:"44.	Pe. José Passassi Nazário", funcao:"",paroquia:"" },
+{ nome:"45.	Pe. Mateus António Samaria Camota", funcao:"",paroquia:"" }, 
+{ nome:"46.	Pe. Paulo Ramiro Nasssu", funcao:"",paroquia:"" },
+{ nome:"47.	Pe. Adriano Ulombe Ângelo ", funcao:"",paroquia:"" },
+{ nome:"48.	Pe. Fabiano Germano Camati Paquete", funcao:"",paroquia:"" },
+{ nome:"49.	Pe. António Tonecas ", funcao:"",paroquia:"" },
+{ nome:"50.	Pe. Romão Kahonda Litrato Ukotia", funcao:"",paroquia:"" },
+{ nome:"51.	Pe. Eduardo UpindiPacatolo", funcao:"",paroquia:"" },
+{ nome:"52.	Pe. Moisés Rafael", funcao:"",paroquia:"" },
+{ nome:"53.	Pe. David Kanhungu Sala", funcao:"",paroquia:"" },
+{ nome:"54.	Pe. Daniel Costa Nguli", funcao:"",paroquia:"" }, 
+{ nome:"55.	Pe. António Mário", funcao:"",paroquia:"" },
+{ nome:"56.	Diac. Eduardo Kalei Ngalelo", funcao:"",paroquia:"" },
+{ nome:"57.	Pe. Francisco Joaquim Castro Eurico", funcao:"",paroquia:"" },
+{ nome:"58.	Pe. António Jorge", funcao:"",paroquia:"" },
+{ nome:"59.	Pe. Paulo Hossi", funcao:"",paroquia:"" },
+{ nome:"60.	Pe. João Fernando Bento Inácio ", funcao:"",paroquia:"" }
+
+ 
+  ];
+
+/* EXEMPLO – SUBSTITUIR PELOS NOMES REAIS */
+// for(let i = 1; i <= 253; i++){
+//     padres.push({
+//         nome: `Pe. Sacerdote ${i}`,
+//         funcao: i % 4 === 0 ? "Pároco"
+//              : i % 4 === 1 ? "Vigário Paroquial"
+//              : i % 4 === 2 ? "Administrador Paroquial"
+//              : "Capelão",
+//         paroquia: `Paróquia ${((i - 1) % 20) + 1}`
+//     });
+// }
+
+/* ================= ELEMENTOS ================= */
+const container = document.getElementById("listaPadres");
+const paginacao = document.getElementById("paginacao");
+const msg = document.getElementById("nenhumResultado");
+
+/* ================= RENDER PADRES ================= */
+function renderPadres(){
+    container.innerHTML = "";
+
+    const inicio = (paginaAtual - 1) * POR_PAGINA;
+    const fim = inicio + POR_PAGINA;
+    const pagina = listaFiltrada.slice(inicio, fim);
+
+    pagina.forEach(padre=>{
+        container.innerHTML += `
+        <article class="card-padre">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h3 class="nome">${padre.nome}</h3>
+            <div class="funcao">${padre.funcao}</div>
+            <div class="paroquia">${padre.paroquia}</div>
+        </article>
+        `;
+    });
+
+    msg.style.display = listaFiltrada.length === 0 ? "block" : "none";
+}
+
+/* ================= PAGINAÇÃO ================= */
+function renderPaginacao(){
+    paginacao.innerHTML = "";
+    const totalPaginas = Math.ceil(listaFiltrada.length / POR_PAGINA);
+
+    for(let i = 1; i <= totalPaginas; i++){
+        paginacao.innerHTML += `
+            <button 
+                class="${i === paginaAtual ? 'active' : ''}"
+                onclick="irParaPagina(${i})">
+                ${i}
+            </button>
+        `;
+    }
+}
+
+function irParaPagina(num){
+    paginaAtual = num;
+    renderPadres();
+    renderPaginacao();
+}
+
+/* ================= PESQUISA ================= */
+function filtrarPadres(){
+    const filtro = document.getElementById("pesquisa").value.toLowerCase();
+
+    listaFiltrada = padres.filter(p =>
+        p.nome.toLowerCase().includes(filtro)
+    );
+
+    paginaAtual = 1;
+    renderPadres();
+    renderPaginacao();
+}
+
+/* ================= INICIAR ================= */
+listaFiltrada = padres;
+renderPadres();
+renderPaginacao();
+</script>
+
+
+
+</body>
+</html>

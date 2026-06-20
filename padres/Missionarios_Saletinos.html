@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicons/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+<title>Missionários Salesianos – Benguela</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --principal:#765e32;
+    --secundaria:#ffd700;
+    --verde:#2e7d32;
+    --fundo:#f4f4f4;
+}
+
+/* ================= BASE ================= */
+body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:var(--fundo);
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,#5c4726,#8b6a35);
+    padding:26px 15px;
+    text-align:center;
+}
+header h1{
+    margin:0;
+}
+header h1 a{
+    color:var(--secundaria);
+    text-decoration: none;
+}
+header p{
+    margin-top:6px;
+    color:#fff;
+    font-style:italic;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ================= TÍTULO ================= */
+.container h2{
+    text-align:center;
+    color:var(--principal);
+    border-bottom:3px solid var(--secundaria);
+    padding-bottom:8px;
+    margin-top: 0;
+}
+
+/* ================= PESQUISA ================= */
+.pesquisa-box{
+    max-width:480px;
+    margin:30px auto 35px;
+}
+.pesquisa-box input{
+    width:100%;
+    padding:15px 22px;
+    border-radius:50px;
+    border:2px solid var(--principal);
+    font-size:16px;
+    box-sizing: border-box;
+}
+.pesquisa-box input:focus{
+    outline:none;
+    border-color:var(--secundaria);
+}
+
+/* ================= GRID ================= */
+.grid-padres{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:26px;
+    max-height:65vh;     /* Altura fixa com scroll interno */
+    overflow-y:auto;     
+    overflow-x:hidden;
+    padding: 10px 10px 10px 0;
+}
+
+/* Scroll personalizado */
+.grid-padres::-webkit-scrollbar{
+    width:8px;
+}
+.grid-padres::-webkit-scrollbar-thumb{
+    background:var(--principal);
+    border-radius:10px;
+}
+.grid-padres::-webkit-scrollbar-track{
+    background:#eee;
+}
+
+/* ================= CARD ================= */
+.card-padre{
+    background:#fafafa;
+    border-radius:14px;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);
+    padding:22px 18px;
+    text-align:center;
+    transition:.3s;
+}
+.card-padre:hover{
+    transform:translateY(-5px);
+}
+
+/* ÍCONE PERFIL */
+.avatar{
+    width:90px;
+    height:90px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#9c7a3a,#765e32);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:#ffffff;
+}
+
+/* TEXTO */
+.nome{
+    color:var(--principal);
+    margin:6px 0 4px;
+    font-size: 1.15em;
+}
+.funcao{
+    color:var(--verde);
+    font-weight:bold;
+    margin-bottom:6px;
+}
+.paroquia{
+    font-size:.95em;
+    color: #666;
+}
+
+/* SEM RESULTADO */
+#nenhumResultado{
+    display:none;
+    text-align:center;
+    color:#999;
+    font-size:1.1em;
+    margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--principal);
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    margin-top:40px;
+}
+footer p {
+    margin: 5px 0;
+}
+
+/* ================= PAGINAÇÃO ================= */
+.paginacao{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+.paginacao button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:var(--principal);
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    transition: background 0.2s;
+}
+.paginacao button.active{
+    background:var(--secundaria);
+    color:var(--principal);
+}
+.paginacao button:hover{
+    opacity:.85;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media(max-width:600px){
+    .container{
+        padding:20px;
+        margin: 15px;
+    }
+    .grid-padres{
+        max-height:none; /* Remove o limite de scroll em ecrãs móveis */
+    }
+    .pesquisa-box{
+        max-width:90%;
+        margin:15px auto 25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1><a href="../index.html">Missionários Salesianos</a></h1>
+    <p>Diocese de Benguela</p>
+</header>
+
+<main class="container">
+    <h2>Missionários Salesianos (SDB)</h2>
+
+    <div class="pesquisa-box">
+        <input 
+            type="text" 
+            id="pesquisa" 
+            placeholder="Pesquisar sacerdote pelo nome..."
+            onkeyup="filtrarPadres()"
+        >
+    </div>
+
+    <p id="nenhumResultado">❌ Nenhum sacerdote encontrado</p>
+
+    <!-- Contentor corrigido e unificado para a grelha -->
+    <section class="grid-padres" id="listaPadres">
+        <!-- Os cartões dos sacerdotes serão injectados aqui pelo JavaScript -->
+    </section>
+
+    <!-- Paginação estrategicamente posicionada fora da secção da grelha -->
+    <div class="paginacao" id="paginacao"></div>
+</main>
+
+<footer>
+    <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+    <p>&copy; 2026 Diocese de Benguela</p>
+</footer>
+
+<script>
+/* ================= CONFIGURAÇÃO ================= */
+const POR_PAGINA = 24; 
+let paginaAtual = 1;
+let listaFiltrada = [];
+
+/* ================= LISTA DE SACERDOTES SALESIANOS ================= */
+const padres = [
+    { nome:"Pe. Alberto Campos, SDB", funcao:"Reitor", paroquia:"" },   
+    { nome:"Pe. João Tchimuku, SDB", funcao:"Prefeito", paroquia:"" },
+    { nome:"Pe. Avelino Sangameya, SDB", funcao:"Provincial", paroquia:"" },
+    { nome:"Pe. Venâncio Nunda, SDB", funcao:"Vigário Provincial", paroquia:"" },
+    { nome:"Pe. Rufino Secundino, SDB", funcao:"Secretário Provincial", paroquia:"" },
+    { nome:"Pe. Gervásio Ramos, SDB", funcao:"Ecónomo Provincial", paroquia:"" },
+    { nome:"Pe. Marcial, SDB", funcao:"Residente", paroquia:"" },
+    { nome:"Pe. Celestino Muhatili, SDB", funcao:"Reitor", paroquia:"" },
+    { nome:"Pe. Jorge Bacia Kumõla, SDB", funcao:"Ecónomo", paroquia:"" },
+    { nome:"Pe. Gabriel Ngonga, SDB", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. José Ferro, SDB", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Paulo Longuiya, SDB", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Domingos, SDB", funcao:"Missionário", paroquia:"" },
+    { nome:"Pe. Henriques Tchindyandya, SDB", funcao:"Missionário", paroquia:"" },
+    { nome:"Pe. Júlio Kukondala, SDB", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Custódio Daniel Ulanda, SDB", funcao:"Missionário", paroquia:"" }
+];
+
+/* ================= ELEMENTOS DO DOM ================= */
+const container = document.getElementById("listaPadres");
+const paginacao = document.getElementById("paginacao");
+const msg = document.getElementById("nenhumResultado");
+
+/* ================= RENDERIZAR CARTÕES ================= */
+function renderPadres(){
+    container.innerHTML = "";
+
+    const inicio = (paginaAtual - 1) * POR_PAGINA;
+    const fim = inicio + POR_PAGINA;
+    const pagina = listaFiltrada.slice(inicio, fim);
+
+    pagina.forEach(padre => {
+        container.innerHTML += `
+        <article class="card-padre">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h3 class="nome">${padre.nome}</h3>
+            <div class="funcao">${padre.funcao || 'Missionário'}</div>
+            <div class="paroquia">${padre.paroquia || 'Comunidade Salesiana'}</div>
+        </article>
+        `;
+    });
+
+    msg.style.display = listaFiltrada.length === 0 ? "block" : "none";
+}
+
+/* ================= RENDERIZAR PAGINAÇÃO ================= */
+function renderPaginacao(){
+    paginacao.innerHTML = "";
+    const totalPaginas = Math.ceil(listaFiltrada.length / POR_PAGINA);
+
+    if (totalPaginas <= 1) return; 
+
+    for(let i = 1; i <= totalPaginas; i++){
+        paginacao.innerHTML += `
+            <button 
+                class="${i === paginaAtual ? 'active' : ''}"
+                onclick="irParaPagina(${i})">
+                ${i}
+            </button>
+        `;
+    }
+}
+
+function irParaPagina(num){
+    paginaAtual = num;
+    renderPadres();
+    renderPaginacao();
+    document.getElementById("listaPadres").scrollTop = 0;
+}
+
+/* ================= FILTRO DE PESQUISA ================= */
+function filtrarPadres(){
+    const filtro = document.getElementById("pesquisa").value.toLowerCase().trim();
+
+    listaFiltrada = padres.filter(p =>
+        p.nome.toLowerCase().includes(filtro)
+    );
+
+    paginaAtual = 1;
+    renderPadres();
+    renderPaginacao();
+}
+
+/* ================= INICIALIZAÇÃO ================= */
+listaFiltrada = padres;
+renderPadres();
+renderPaginacao();
+</script>
+
+</body>
+</html>

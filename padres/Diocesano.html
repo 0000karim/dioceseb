@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicons/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+<title>Clero Diocesano – Benguela</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --principal:#765e32;
+    --secundaria:#ffd700;
+    --verde:#2e7d32;
+    --fundo:#f4f4f4;
+}
+
+/* ================= BASE ================= */
+body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:var(--fundo);
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,#5c4726,#8b6a35);
+    padding:26px 15px;
+    text-align:center;
+}
+header h1{
+    margin:0;
+}
+header h1 a{
+    color:var(--secundaria);
+    text-decoration: none;
+}
+header p{
+    margin-top:6px;
+    color:#fff;
+    font-style:italic;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ================= TÍTULO ================= */
+.container h2{
+    text-align:center;
+    color:var(--principal);
+    border-bottom:3px solid var(--secundaria);
+    padding-bottom:8px;
+    margin-top: 0;
+}
+
+/* ================= PESQUISA ================= */
+.pesquisa-box{
+    max-width:480px;
+    margin:30px auto 35px;
+}
+.pesquisa-box input{
+    width:100%;
+    padding:15px 22px;
+    border-radius:50px;
+    border:2px solid var(--principal);
+    font-size:16px;
+    box-sizing: border-box;
+}
+.pesquisa-box input:focus{
+    outline:none;
+    border-color:var(--secundaria);
+}
+
+/* ================= GRID ================= */
+.grid-padres{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:26px;
+    max-height:65vh;     /* Altura fixa com scroll interno */
+    overflow-y:auto;     
+    overflow-x:hidden;
+    padding: 10px 10px 10px 0;
+}
+
+/* Scroll personalizado */
+.grid-padres::-webkit-scrollbar{
+    width:8px;
+}
+.grid-padres::-webkit-scrollbar-thumb{
+    background:var(--principal);
+    border-radius:10px;
+}
+.grid-padres::-webkit-scrollbar-track{
+    background:#eee;
+}
+
+/* ================= CARD ================= */
+.card-padre{
+    background:#fafafa;
+    border-radius:14px;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);
+    padding:22px 18px;
+    text-align:center;
+    transition:.3s;
+}
+.card-padre:hover{
+    transform:translateY(-5px);
+}
+
+/* ÍCONE PERFIL */
+.avatar{
+    width:90px;
+    height:90px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#9c7a3a,#765e32);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:#ffffff;
+}
+
+/* TEXTO */
+.nome{
+    color:var(--principal);
+    margin:6px 0 4px;
+    font-size: 1.15em;
+}
+.funcao{
+    color:var(--verde);
+    font-weight:bold;
+    margin-bottom:6px;
+}
+.paroquia{
+    font-size:.95em;
+    color: #666;
+}
+
+/* SEM RESULTADO */
+#nenhumResultado{
+    display:none;
+    text-align:center;
+    color:#999;
+    font-size:1.1em;
+    margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--principal);
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    margin-top:40px;
+}
+footer p {
+    margin: 5px 0;
+}
+
+/* ================= PAGINAÇÃO ================= */
+.paginacao{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+.paginacao button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:var(--principal);
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    transition: background 0.2s;
+}
+.paginacao button.active{
+    background:var(--secundaria);
+    color:var(--principal);
+}
+.paginacao button:hover{
+    opacity:.85;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media(max-width:600px){
+    .container{
+        padding:20px;
+        margin: 15px;
+    }
+    .grid-padres{
+        max-height:none; /* Remove o limite de scroll interno no telemóvel */
+    }
+    .pesquisa-box{
+        max-width:90%;
+        margin:15px auto 25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1><a href="../index.html">Sacerdotes</a></h1>
+    <p>Diocese de Benguela</p>
+</header>
+
+<main class="container">
+    <h2>Clero Diocesano</h2>
+
+    <div class="pesquisa-box">
+        <input 
+            type="text" 
+            id="pesquisa" 
+            placeholder="Pesquisar sacerdote pelo nome..."
+            onkeyup="filtrarPadres()"
+        >
+    </div>
+
+    <p id="nenhumResultado">❌ Nenhum sacerdote encontrado</p>
+
+    <section class="grid-padres" id="listaPadres">
+        </section>
+
+    <div class="paginacao" id="paginacao"></div>
+</main>
+
+<footer>
+    <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+    <p>&copy; 2026 Diocese de Benguela</p>
+</footer>
+
+<script>
+/* ================= CONFIGURAÇÃO ================= */
+const POR_PAGINA = 24; 
+let paginaAtual = 1;
+let listaFiltrada = [];
+
+/* ================= LISTA DE SACERDOTES DIOCESANOS ================= */
+const padres = [
+    { nome:"Dom António Francisco Jaca", funcao:"Bispo", paroquia:"" },   
+    { nome:"Pe. Feliciano Palanga", funcao:"Pároco e Vigário Geral", paroquia:"" },
+    { nome:"Pe. Alberto Soma Menezes", funcao:"Vigário Sé", paroquia:"" },
+    { nome:"Pe. Tito Kamati Ngungu", funcao:"Chanceler e Vigário Sé", paroquia:"" },
+    { nome:"Áurio Eridson da Graça", funcao:"Secretário do Prelado", paroquia:"" },
+    { nome:"Pe. Miguel Sondjamba", funcao:"Pároco Vigário Divino", paroquia:"" },
+    { nome:"Pe. Amadeu Rafael Dungo", funcao:"Reitor", paroquia:"" },
+    { nome:"Pe. Evaristo Tchivimbi Segunda", funcao:"Prefeito dos Estudos", paroquia:"" },
+    { nome:"Diác. Manuel Pelembi", funcao:"Ecónomo", paroquia:"" },
+    { nome:"Pe. Raimundo Quintas Alberto", funcao:"Prefeito", paroquia:"" },
+    { nome:"Pe. Vasco Joaquim da Silva", funcao:"Pároco", paroquia:"" },
+    { nome:"Diác. Marcelino Alfredo Dulai", funcao:"Pref. Disc", paroquia:"" },
+    { nome:"Diác. Elias Dambuca Cacueia", funcao:"Ao serviço da Cúria", paroquia:"" },
+    { nome:"Pe. Agostinho Filipe", funcao:"Capelão do HGB", paroquia:"" },
+    { nome:"Pe. Quintino Kandandji", funcao:"Vice Capelão", paroquia:"" },
+    { nome:"Pe. António Pedro Amândio", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. José Jamba Jongolo Domingos", funcao:"V. Paroq.", paroquia:"" },
+    { nome:"Pe. Domingos Kaloya", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Hermenegildo Domingos Kambiyete", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Horário Pedro Manuel", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Juan Francisco Mindence Gomes", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. David Kahindo Fama", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Jorge Pinto Sukumula", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Marcelino Pedro Cambungue", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Bantu Mendonça Sayla", funcao:"Director", paroquia:"" },
+    { nome:"Pe. Zeferino Dulu Capoco", funcao:"Porta-Voz da Diocese", paroquia:"" },
+    { nome:"Pe. Nzunzi Bavenga Ricardo", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. João Dinis Gudion Sankulu", funcao:"Vig Paroq", paroquia:"" },
+    { nome:"Pe. Kifinamene Matondo Kwazambi Hermani", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Miguel Hamuyela", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. José Lucas Tchivela", funcao:"Vig. Paroq", paroquia:"" },
+    { nome:"Pe. Manuel Lino Aguiar", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Arnaldo Joaquim Diogo António", funcao:"Formador", paroquia:"" },
+    { nome:"Pe. Gabriel Domingos António", funcao:"Formador", paroquia:"" },
+    { nome:"Pe. Eduardo Bento", funcao:"Dir. da Cáritas", paroquia:"" },
+    { nome:"Pe. Pedro Vasco Jamba", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Manuel Maquete Tchikolomwenho", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Alberto Sombo", funcao:"Vig. Paroq", paroquia:"" },
+    { nome:"Pe. Tomás Ndumbo", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Fernando Rufino Dombe", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Bernardino Muteka Ndjai Ngelenge", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. José Tchimuku", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Rogério Tadeu Lukunde", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Adriano Candeeiro", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Rafael Ninguluka", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Júlio Jorge Kamõli", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Lino Tanga", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Mário Catumbela Mateus", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Hilário Tchikanalo", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Jesus Évora da Silva", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Martinho Kavaya", funcao:"Vig Episc para o Clero", paroquia:"" },
+    { nome:"Pe. Florindo Quessongo Ngumbe", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Armando Calei", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Raimundo Jacinto Mundinda", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Venâncio Javela", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Cosme Etchimba", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Paulino Kambiyete", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Cirilo de Nazaré", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Diác. Paulo Mota Tonico Manuel", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Gabriel Pomba", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Gabriel Marcos", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Dâmaso Liberal Wimbo Cangundo", funcao:"Cerimonial", paroquia:"" },
+    { nome:"Pe. José Mundjanga", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. António João Ngonga Mário", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Hermenegildo Pereira Pedro", funcao:"Vig paroquial", paroquia:"" },
+    { nome:"Pe. Justino Filipe Kapengwe", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. João Baptista Mundjanga", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Graciano Katchapulula", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Manuel Cambanje", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Frederico Lucamba", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Avelino dos Santos Tchinhama", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Miguel Kapembe Kangwe", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Domingos Graciano Kakepa", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Sebastião Tchipinda", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Abraão Vasco Dulo Lweyo", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Valeriano Tchitali Kanjila", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. José Adolfo Ukweyeka", funcao:"Adm. Paroquial", paroquia:"" },
+    { nome:"Pe. José Inácio Hilieheke", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Domingos Katanganha", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. Benedito Kangueno", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. João Kasuki", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Valentino Jamba", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Diác. Elias Bongue Tchike", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Domingos Visimilo", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Pedro Hoka", funcao:"Colaborador", paroquia:"" },
+    { nome:"Pe. Manuel Abel do Santos", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. João Muhanda", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Mateus Waya", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Barnabé Munda", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Clementino Tiago Lupili", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Diác. Eugénio Francisco Kanombo", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Pedro Kakulu Wambu", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Miguel Pequenino", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Paulo Domingos", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Adriano Cossengue Mutali Kassima", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Pedro Gabriel Tchombela", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Gabriel José Mussungu", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. José Tchimbuto Tchitetele Gonçalves", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. João Gonçalves Ndele", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Isaac Kapoko Sambanda", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Alberto João Baptista Guilherme", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Jaime Catumbela Mbume", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Diác. Eugénio Caterça Cavaco", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Daniel Tanda", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Rafael Jamba", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Albino Segunda", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Diác. Alexandre Calepa Dulo Katiavala", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. José Brinco", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Moisés João Tchilumbu", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Eugénio Uhumwe Wango", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Sebastião Mandandji", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. José Chico", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Quintino Kalianguila", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. João António Kwanza Manheke", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Altino Vendelino de Carvalho Chilanda", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Evaristo Manuel Tchinene", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Diác. João Baptista José", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Raul Kanivete", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Tomás Candieiro", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Francisco Matias", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. José Adriano Ukwatchateli", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Belchior do Rosário Loya e Supuile", funcao:"Vig. Paroq", paroquia:"" },
+    { nome:"Pe. Geraldo Kalemessa", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Domingos Correia Camati", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Francisco André Dias", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. João Francisco Lourenço", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Venâncio Branco", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Bonifácio Tchimboto", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Alberto Ilídio Capewa Quintas", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Manuel Maurício Tchingalule", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. António Tchingui", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Tiago Kassoma", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Domingos Dinis", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Lino Manuel Kessongo", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Bernardino Lunga Pernazão", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Amadeu Ngula", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Higino Baptista Cumandala", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pedro Kanuela Calondo", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Gabriel Ngonga", funcao:"Pároco", paroquia:"" },
+    { nome:"Diác. Pedro Sungambuto de Advento", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Geraldo Amândio Ngunga", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. António Lilunga Tchivava", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Henriques Tchindyandya", funcao:"Vigário Paroq", paroquia:"" },
+    { nome:"Pe. Júlio Kukondala", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Custódio Daniel Ulanda", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Ricardo da Silva Januário", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Paulo Hassumba", funcao:"Vigário paroquial", paroquia:"" },
+    { nome:"Pe. Alfredo Candimba Carlos Grega", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Inácio Lucunde Kamati", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Teodoro Kamati", funcao:"Vigário paroquial", paroquia:"" },
+    { nome:"Pe. Abel Ñgala Mwelehombo", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Faustino Felo", funcao:"Vigário Paroquial", paroquia:"" },
+    { nome:"Pe. António dos Santos Estêvão", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Sabino André Lukamba Bambi", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Alberto Kapitango", funcao:"Vigário paroquial", paroquia:"" },
+    { nome:"Bartholomeu Dumbo Joaquim Calule", funcao:"Vig. Paroq", paroquia:"" },
+    { nome:"Pe. Manuel Kalemba", funcao:"Pároco", paroquia:"" },
+    { nome:"Pe. Pedro Kandongo Soma", funcao:"Vig. Paroquial", paroquia:"" },
+    { nome:"Pe. Zacarias Katchindele Cunha", funcao:"Pároco", paroquia:"" },
+    { nome:"Diác. Evaristo Adriano Ndjai", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Pedro Puto", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Fernando Hosi Faustino", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Abílio Jamba Magrina", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Ezequiel Faria", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Cesário Bambi Francisco", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Domingos Reinaldo Bento", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Dário Félix Sofulano Manjombe", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Luciano Calado Bastos", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Pedro Lufune", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Augusto Albino Mussinda", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Daniel Ngungui de Kanhama", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Samuel de Jesus", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Manuel Kalitoco Waya Adão", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Amadeu Palanga Noveno", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Evaristo Severino Kateve", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Filipe Duarte Sapengue", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Carlos Avelino Sahaxi Muhanda", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Pedro Camenhe José", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. José Nunda Tchilumbu", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Daniel Tchimwenho", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Martinho Kavipa Kanivete", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Filipe Justino Sakupalika Caminguenge", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Ezequiel Kapupa", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. João Prego", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. José Francisco Tomás", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Francisco Alexandre Domingos", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Agostinho Sebastião Watela", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Gabriel da Paz Ulundu", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Higino Tчиком", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Alfredo dos Santos Soares", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Geraldo Mário Kanjala", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Pelágio Faz Tomás", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Raimundo Mangens", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. José Kamutali Tomás", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. António Manuel A. Hombo", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. João Ulundu Kasoko", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Albino Kamati", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Custódio Leonardo Hanga", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Fernando Bassola António Ngongo", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Quirino Cândido Sapalo", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Constantino Hembe", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Miguel Ndunde", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Leonardo Kamoso", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Cipriano Praia", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. José Passassi Nazário", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Mateus António Samaria Camota", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Paulo Ramiro Nasssu", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Adriano Ulombe Ângelo", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Fabiano Germano Camati Paquete", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. António Tonecas", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Romão Kahonda Litrato Ukotia", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Eduardo Upindi Pacatolo", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Moisés Rafael", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. David Kanhungu Sala", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Daniel Costa Nguli", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. António Mário", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Diác. Eduardo Kalei Ngalelo", funcao:"Diácono", paroquia:"" },
+    { nome:"Pe. Francisco Joaquim Castro Eurico", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. António Jorge", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. Paulo Hossi", funcao:"Sacerdote", paroquia:"" },
+    { nome:"Pe. João Fernando Bento Inácio", funcao:"Sacerdote", paroquia:"" }
+];
+
+/* ================= ELEMENTOS DO DOM ================= */
+const container = document.getElementById("listaPadres");
+const paginacao = document.getElementById("paginacao");
+const msg = document.getElementById("nenhumResultado");
+
+/* ================= RENDERIZAR SACERDOTES ================= */
+function renderPadres(){
+    container.innerHTML = "";
+
+    const inicio = (paginaAtual - 1) * POR_PAGINA;
+    const fim = inicio + POR_PAGINA;
+    const pagina = listaFiltrada.slice(inicio, fim);
+
+    pagina.forEach(padre => {
+        container.innerHTML += `
+        <article class="card-padre">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h3 class="nome">${padre.nome}</h3>
+            <div class="funcao">${padre.funcao || 'Sacerdote Diocesano'}</div>
+            <div class="paroquia">${padre.paroquia || 'Diocese de Benguela'}</div>
+        </article>
+        `;
+    });
+
+    msg.style.display = listaFiltrada.length === 0 ? "block" : "none";
+}
+
+/* ================= RENDERIZAR PAGINAÇÃO ================= */
+function renderPaginacao(){
+    paginacao.innerHTML = "";
+    const totalPaginas = Math.ceil(listaFiltrada.length / POR_PAGINA);
+
+    if (totalPaginas <= 1) return; 
+
+    for(let i = 1; i <= totalPaginas; i++){
+        paginacao.innerHTML += `
+            <button 
+                class="${i === paginaAtual ? 'active' : ''}"
+                onclick="irParaPagina(${i})">
+                ${i}
+            </button>
+        `;
+    }
+}
+
+function irParaPagina(num){
+    paginaAtual = num;
+    renderPadres();
+    renderPaginacao();
+    document.getElementById("listaPadres").scrollTop = 0;
+}
+
+/* ================= FILTRO / PESQUISA ================= */
+function filtrarPadres(){
+    const filtro = document.getElementById("pesquisa").value.toLowerCase().trim();
+
+    listaFiltrada = padres.filter(p =>
+        p.nome.toLowerCase().includes(filtro)
+    );
+
+    paginaAtual = 1;
+    renderPadres();
+    renderPaginacao();
+}
+
+/* ================= INICIALIZAÇÃO ================= */
+listaFiltrada = padres;
+renderPadres();
+renderPaginacao();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicons/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+<title>Paróquias – Arciprestado de Benguela Sul</title>
+
+<style>
+:root {
+    --principal: #765e32;
+    --secundaria: #ffd700;
+    --escuro: #4a3416;
+    --fundo: #f4f4f4;
+}
+
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--fundo);
+    color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: var(--principal);
+    padding: 22px 15px;
+    text-align: center;
+}
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+header h1 a {
+    color: var(--secundaria);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+header h1 a:hover {
+    opacity: 0.9;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+h2 {
+    color: var(--principal);
+    border-bottom: 3px solid var(--secundaria);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+/* ================= PESQUISA ================= */
+.pesquisa-box {
+    max-width: 500px;
+    margin: 25px auto 35px;
+    padding: 0 10px;
+}
+#pesquisaParoquia {
+    width: 100%;
+    padding: 14px 22px;
+    font-size: 16px;
+    border-radius: 50px;
+    border: 2px solid var(--principal);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+#pesquisaParoquia:focus {
+    outline: none;
+    border-color: var(--secundaria);
+}
+
+/* ================= GRID E CARDS ================= */
+.grid-paroquia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+.card-paroquia {
+    background: #fafafa;
+    border-radius: 14px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    padding: 20px 20px 75px; /* Espaço inferior fixo para o botão */
+    position: relative;
+    transition: transform 0.2s;
+}
+.card-paroquia:hover {
+    transform: translateY(-2px);
+}
+
+.nome-paroquia {
+    margin: 0 0 12px;
+    color: var(--escuro);
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 2px solid var(--secundaria);
+    padding-bottom: 6px;
+}
+.info {
+    font-size: 0.95em;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+/* ================= BOTÃO FIXO ================= */
+.btn-padre {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--principal);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 0;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.btn-padre:hover {
+    background: #5e4724;
+}
+.icon-padre {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+
+/* ================= MODAL ================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+.modal-conteudo {
+    background: #fff;
+    width: 90%;
+    max-width: 460px;
+    border-radius: 14px;
+    padding: 25px;
+    position: relative;
+    animation: zoom 0.3s ease;
+}
+@keyframes zoom {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.modal h3 {
+    margin-top: 0;
+    color: var(--principal);
+    border-bottom: 2px solid var(--secundaria);
+    padding-bottom: 8px;
+    padding-right: 20px;
+}
+.modal ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+.modal li {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+.fechar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+}
+.fechar:hover {
+    color: #333;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: var(--principal);
+    color: #fff;
+    text-align: center;
+    padding: 20px 15px;
+    margin-top: 50px;
+}
+footer p {
+    margin: 5px 0;
+}
+
+/* ================= MEDIA QUERIES UNIFICADAS ================= */
+@media (max-width: 992px) {
+    .container {
+        margin: 20px;
+        padding: 22px;
+    }
+    header h1 {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 12px;
+        padding: 18px;
+        border-radius: 10px;
+    }
+    h2 {
+        font-size: 1.2em;
+        text-align: center;
+    }
+    .grid-paroquia {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .card-paroquia {
+        padding-bottom: 72px;
+    }
+    .pesquisa-box {
+        max-width: 100%;
+        margin: 15px auto 25px;
+    }
+    #pesquisaParoquia {
+        font-size: 15px;
+        padding: 12px 18px;
+    }
+    .btn-padre {
+        bottom: 16px;
+        padding: 11px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1><a href="../index.html">Arciprestado de Benguela Sul</a></h1>
+</header>
+
+<main class="container">
+    <h2>Paróquias, Missões e Comunidades</h2>
+
+    <div class="pesquisa-box">
+        <input 
+            type="text" 
+            id="pesquisaParoquia" 
+            placeholder="Pesquisar por paróquia, sacerdote ou local..."
+            onkeyup="filtrarParoquias()"
+        >
+    </div>
+
+    <p id="nenhumaParoquia" style="display:none; text-align:center; color:#999; font-size:1.1em;">
+        ❌ Nenhuma paróquia ou sacerdote encontrado
+    </p>
+
+    <section class="grid-paroquia">
+
+        <!-- PARÓQUIA 1 -->
+        <article class="card-paroquia" data-padres="Lino Tanga Mário Catumbela Mateus Hilário Tchikanalo Jesus Évora da Silva Martinho Kavaya">
+            <h3 class="nome-paroquia">Missão Nossa Senhora da Nazaré</h3>
+            <p class="info"><strong>Localização:</strong> Nazaré – Chingoloti</p>
+            <button class="btn-padre" onclick="abrirPadres('Missão Nossa Senhora da Nazaré', [
+                'Pe. Lino Tanga – Pároco',
+                'Pe. Mário Catumbela Mateus – Vigário Paroquial',
+                'Pe. Hilário Tchikanalo – Vigário Paroquial',
+                'Pe. Jesus Évora da Silva – Vigário Paroquial',
+                'Pe. Martinho Kavaya – Vigário Episcopal para o Clero'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 2 -->
+        <article class="card-paroquia" data-padres="José Dias Tumoma José Mombo António Fernando Paulo da Costa Pedro Hoka António Custódio">
+            <h3 class="nome-paroquia">Seminário Maior de Filosofia</h3>
+            <p class="info"><strong>Localização:</strong> Seminário – Chingoloti</p>
+            <button class="btn-padre" onclick="abrirPadres('Seminário Maior de Filosofia', [
+                'Pe. José Dias Tumoma – Reitor',
+                'Pe. José Mombo António – Prefeito de Disciplina',
+                'Pe. Fernando Paulo da Costa – Prefeito dos Estudos',
+                'Pe. Pedro Hoka – Ecónomo',
+                'Pe. António Custódio – Director Espiritual'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 3 -->
+        <article class="card-paroquia" data-padres="André Macala Martinho Kahala Mbindji Maurício Adelino Gomes Jacob Alberto Kapiñgala Armindo Camati José Adolfo Ukweyeka">
+            <h3 class="nome-paroquia">Seminário Maior de Teologia</h3>
+            <p class="info"><strong>Localização:</strong> Seminário – Chingoloti</p>
+            <button class="btn-padre" onclick="abrirPadres('Seminário Maior de Teologia', [
+                'Pe. André Macala – Reitor',
+                'Pe. Martinho Kahala Mbindji – Prefeito dos Estudos',
+                'Pe. Maurício Adelino Gomes – Ecónomo',
+                'Pe. Jacob Alberto Kapiñgala – Director Espiritual',
+                'Pe. Armindo Camati – Vice-Director Espiritual',
+                'Pe. José Adolfo Ukweyeka – Administrador Paroquial de S. João Paulo II'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 4 -->
+        <article class="card-paroquia" data-padres="Florindo Quessongo Ngumbe Armando Calei Raimundo Jacinto Mundinda">
+            <h3 class="nome-paroquia">Paróquia Divino Menino Jesus de Praga</h3>
+            <p class="info"><strong>Localização:</strong> Caponte</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Divino Menino Jesus de Praga', [
+                'Pe. Florindo Quessongo Ngumbe – Pároco',
+                'Pe. Armando Calei – Vigário Paroquial',
+                'Pe. Raimundo Jacinto Mundinda – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 5 -->
+        <article class="card-paroquia" data-padres="Venâncio Javela Cosme Etchimba">
+            <h3 class="nome-paroquia">Paróquia de Santo Estêvão</h3>
+            <p class="info"><strong>Localização:</strong> Bairro 70</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia de Santo Estêvão', [
+                'Pe. Venâncio Javela – Pároco',
+                'Pe. Cosme Etchimba – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 6 -->
+        <article class="card-paroquia" data-padres="Paulino Kambiyete Cirilo de Nazaré Paulo Mota Tonico Manuel">
+            <h3 class="nome-paroquia">Paróquia São Gabriel Arcanjo</h3>
+            <p class="info"><strong>Localização:</strong> Docota</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Gabriel Arcanjo', [
+                'Pe. Paulino Kambiyete – Pároco',
+                'Pe. Cirilo de Nazaré – Vigário Paroquial',
+                'Diác. Paulo Mota Tonico Manuel'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 7 -->
+        <article class="card-paroquia" data-padres="Gabriel Pomba Gabriel Marcos Dâmaso Liberal Wimbo Cangundo">
+            <h3 class="nome-paroquia">Paróquia Santa Josefina Bakhita</h3>
+            <p class="info"><strong>Localização:</strong> Antiga Residência da Sé</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Santa Josefina Bakhita', [
+                'Pe. Gabriel Pomba – Pároco',
+                'Pe. Gabriel Marcos – Vigário Paroquial',
+                'Pe. Dâmaso Liberal Wimbo Cangundo – Cerimonialista'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 8 -->
+        <article class="card-paroquia" data-padres="José Mundjanga António João Ngonga Mário Hermenegildo Pereira Pedro">
+            <h3 class="nome-paroquia">Paróquia São Pedro Cláver</h3>
+            <p class="info"><strong>Localização:</strong> Centenko – Renda</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Pedro Cláver', [
+                'Pe. José Mundjanga – Pároco',
+                'Pe. António João Ngonga Mário – Vigário Paroquial',
+                'Pe. Hermenegildo Pereira Pedro – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 9 -->
+        <article class="card-paroquia" data-padres="Justino Filipe Kapengwe João Baptista Mundjanga Graciano Katchapulula">
+            <h3 class="nome-paroquia">Paróquia Nossa Senhora Rainha da Paz</h3>
+            <p class="info"><strong>Localização:</strong> Bairro 4 de Abril</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Nossa Senhora Rainha da Paz – 4 de Abril', [
+                'Pe. Justino Filipe Kapengwe – Pároco',
+                'Pe. João Baptista Mundjanga – Vigário Paroquial',
+                'Pe. Graciano Katchapulula – Colaborador'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 10 -->
+        <article class="card-paroquia" data-padres="Luigi de Liberali Manuel Cambanje Frederico Lucamba Avelino dos Santos Tchinhama Salesianos">
+            <h3 class="nome-paroquia">Paróquia Nossa Senhora dos Navegantes</h3>
+            <p class="info"><strong>Localização:</strong> Complexo dos Salesianos de Dom Bosco</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Nossa Senhora dos Navegantes', [
+                'Pe. Luigi de Liberali, SDB – Pároco',
+                'Pe. Manuel Cambanje – Vigário Paroquial',
+                'Pe. Frederico Lucamba – Vigário Paroquial',
+                'Pe. Avelino dos Santos Tchinhama – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 11 -->
+        <article class="card-paroquia" data-padres="Miguel Kapembe Kangwe Domingos Graciano Kakepa">
+            <h3 class="nome-paroquia">Paróquia Cristo Rei (Mira Mar)</h3>
+            <p class="info"><strong>Localização:</strong> Miramar</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Cristo Rei (Mira Mar)', [
+                'Pe. Miguel Kapembe Kangwe – Pároco',
+                'Pe. Domingos Graciano Kakepa – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 12 -->
+        <article class="card-paroquia" data-padres="Zeferio João Alfredo Sebastião Tchipinda Abraão Vasco Dulo Lweyo">
+            <h3 class="nome-paroquia">Paróquia São Domingos Sávio</h3>
+            <p class="info"><strong>Localização:</strong> Bairro Esperança</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Domingos Sávio', [
+                'Pe. Zeferio João Alfredo – Pároco',
+                'Pe. Sebastião Tchipinda – Vigário Paroquial',
+                'Pe. Abraão Vasco Dulo Lweyo – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 13 -->
+        <article class="card-paroquia" data-padres="Didier Bando Ntanga Valeriano Tchitali Kanjila">
+            <h3 class="nome-paroquia">Paróquia São João XXIII</h3>
+            <p class="info"><strong>Localização:</strong> Bairro Agostinho Neto</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São João XXIII', [
+                'Pe. Didier Bando Ntanga – Pároco',
+                'Pe. Valeriano Tchitali Kanjila – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 14 -->
+        <article class="card-paroquia" data-padres="José Adolfo Ukweyeka">
+            <h3 class="nome-paroquia">Paróquia São João Paulo II</h3>
+            <p class="info"><strong>Localização:</strong> Seminário de Teologia</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São João Paulo II Benguela', [
+                'Pe. José Adolfo Ukweyeka – Administrador Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 15 -->
+        <article class="card-paroquia" data-padres="Miguel Sondjamba Evaristo Tchivimbi Segunda António Pelembi Manuel">
+            <h3 class="nome-paroquia">Paróquia Verbo Divino</h3>
+            <p class="info"><strong>Localização:</strong> Bispado – Seminário Propedêutico</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Verbo Divino', [
+                'Pe. Miguel Sondjamba – Pároco',
+                'Pe. Evaristo Tchivimbi Segunda – Colaborador Pastoral',
+                'Diác. António Pelembi Manuel'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 16 -->
+        <article class="card-paroquia" data-padres="José Inácio Hilieheke Domingos Katanganha Benedito Kangueno">
+            <h3 class="nome-paroquia">Paróquia São Pedro</h3>
+            <p class="info"><strong>Localização:</strong> Baía Farta</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Pedro Baía Farta', [
+                'Pe. José Inácio Hilieheke – Pároco',
+                'Pe. Domingos Katanganha – Vigário Paroquial',
+                'Pe. Benedito Kangueno – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 17 -->
+        <article class="card-paroquia" data-padres="João Kasuki Valentino Jamba Elias Bongue Tchike">
+            <h3 class="nome-paroquia">Paróquia São Francisco Xavier</h3>
+            <p class="info"><strong>Localização:</strong> Dombe Grande</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Francisco Xavier Dombe Grande', [
+                'Pe. João Kasuki – Pároco',
+                'Pe. Valentino Jamba – Vigário Paroquial',
+                'Diác. Elias Bongue Tchike'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 18 -->
+        <article class="card-paroquia" data-padres="Domingos Visimilo Pedro Hoka">
+            <h3 class="nome-paroquia">Quase-Paróquia Nossa Senhora do Carmo</h3>
+            <p class="info"><strong>Localização:</strong> Utomba – Seminário de Filosofia</p>
+            <button class="btn-padre" onclick="abrirPadres('Quase-Paróquia Nossa Senhora do Carmo – Utomba', [
+                'Pe. Domingos Visimilo – Pároco',
+                'Pe. Pedro Hoka – Colaborador'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 19 -->
+        <article class="card-paroquia" data-padres="Manuel Abel dos Santos João Muhanda Mateus Waya">
+            <h3 class="nome-paroquia">Quase-Paróquia São Bento</h3>
+            <p class="info"><strong>Localização:</strong> Capululu</p>
+            <button class="btn-padre" onclick="abrirPadres('Quase-Paróquia São Bento – Capululu', [
+                'Pe. Manuel Abel dos Santos – Pároco',
+                'Pe. João Muhanda – Vigário Paroquial',
+                'Pe. Mateus Waya – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 20 -->
+        <article class="card-paroquia" data-padres="Barnabé Munda Clementino Tiago Lupili Eugénio Francisco Kanombo">
+            <h3 class="nome-paroquia">Centro Autónomo Santo Inácio de Loyola</h3>
+            <p class="info"><strong>Localização:</strong> Bairro Viva Paz – Ilha</p>
+            <button class="btn-padre" onclick="abrirPadres('Centro Autónomo Santo Inácio de Loyola', [
+                'Pe. Barnabé Munda – Pároco',
+                'Pe. Clementino Tiago Lupili – Vigário Paroquial',
+                'Diác. Eugénio Francisco Kanombo'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+    <p>&copy; 2026 Diocese de Benguela</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modalPadres" onclick="fecharModal(event)">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <h3 id="modalTitulo"></h3>
+        <ul id="listaPadresModal"></ul>
+    </div>
+</div>
+
+<script>
+function abrirPadres(titulo, padres) {
+    document.getElementById("modalTitulo").innerText = titulo;
+    const lista = document.getElementById("listaPadresModal");
+    lista.innerHTML = "";
+
+    padres.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        lista.appendChild(li);
+    });
+
+    document.getElementById("modalPadres").style.display = "flex";
+}
+
+function fecharModal(e) {
+    if (!e || e.target.id === "modalPadres" || e.target.className === "fechar") {
+        document.getElementById("modalPadres").style.display = "none";
+    }
+}
+
+function filtrarParoquias() {
+    const texto = document.getElementById("pesquisaParoquia").value.toLowerCase().trim();
+    const cards = document.querySelectorAll(".card-paroquia");
+    const msg = document.getElementById("nenhumaParoquia");
+    let encontrados = 0;
+
+    cards.forEach(card => {
+        const nomeParoquia = card.querySelector(".nome-paroquia").innerText.toLowerCase();
+        const localizacao = card.querySelector(".info").innerText.toLowerCase();
+        const padres = (card.getAttribute("data-padres") || "").toLowerCase();
+
+        if (nomeParoquia.includes(texto) || padres.includes(texto) || localizacao.includes(texto)) {
+            card.style.display = "";
+            encontrados++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    msg.style.display = encontrados === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

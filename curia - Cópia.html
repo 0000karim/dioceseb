@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cúria Diocesana</title>
+
+<style>
+/* =========================
+   ESTILO GERAL
+========================= */
+body{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("img/beng03.png") center/cover no-repeat;
+    color:#fff;
+    padding:90px 20px;
+    text-align:center;
+}
+header h1{
+    margin:0;
+    font-size:2.5em;
+}
+header p{
+    font-size:1.1em;
+}
+
+.header-link a{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+.header-link{
+    cursor:pointer;
+    /* transition:background 0.3s; */
+}
+
+/* .header-link:hover{
+    background:rgba(255, 217, 0, 0.063);
+} */
+
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* INTRO */
+.intro{
+    text-align:center;
+    margin-bottom:50px;
+}
+.intro h2{
+    color:#765e32;
+}
+.intro p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.7;
+}
+
+/* CARDS */
+.curia-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+.curia-card{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+    text-align:center;
+    padding:25px;
+    transition:.3s;
+}
+.curia-card:hover{
+    transform:translateY(-6px);
+}
+.curia-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+.curia-card h3{
+    margin:10px 0 5px;
+    color:#765e32;
+}
+.curia-card span{
+    font-size:.9em;
+    color:#777;
+}
+.curia-card p{
+    font-size:.9em;
+    margin-top:10px;
+    line-height:1.6;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 16px;
+    background:#765e32;
+    color:#fff;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:.9em;
+}
+.btn:hover{
+    background:#5a4523;
+}
+
+/* =========================
+   MODAL PERFIL
+========================= */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#fff;
+    max-width:800px;
+    width:90%;
+    padding:25px;
+    border-radius:10px;
+    position:relative;
+    animation:zoom .3s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+    color:#444;
+}
+
+.perfil-box{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.perfil-box img{
+    width:160px;
+    border-radius:10px;
+}
+
+.perfil-box h2{
+    margin:0;
+    color:#765e32;
+}
+
+.perfil-box span{
+    font-weight:bold;
+    color:#777;
+}
+
+.modal-content p{
+    margin-top:20px;
+    line-height:1.7;
+}
+
+@media(max-width:600px){
+    .perfil-box{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+/* =========================
+   EFEITO RIPPLE
+========================= */
+.btn{
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.btn .ripple{
+    position:absolute;
+    border-radius:50%;
+    transform:scale(0);
+    animation:ripple 600ms linear;
+    background:rgba(255,255,255,0.7);
+}
+
+@keyframes ripple{
+    to{
+        transform:scale(4);
+        opacity:0;
+    }
+}
+
+
+/* FOOTER */
+footer{
+    background:#3b2a14;
+    color:#fff;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header-link">
+    <a href="index.html">
+        <h1>Cúria Diocesana</h1>
+        <p>Diocese de Benguela</p>
+    </a>
+</header>
+
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Organização da Cúria</h2>
+        <p>
+            A Cúria Diocesana auxilia o Bispo no governo pastoral e administrativo
+            da Diocese de Benguela, garantindo o bom funcionamento dos serviços
+            eclesiásticos.
+        </p>
+    </div>
+
+    <div class="curia-grid">
+
+        <div class="curia-card">
+            <img src="img/Bispo de Benguela Dom Jaca.png" alt="Bispo Diocesano">
+            <h3>Dom António Francisco Jaca, S.V.D.</h3>
+            <span>Bispo Diocesano</span>
+            <p>Responsável máximo pela condução pastoral da Diocese.</p>
+            <!-- <a href="bispo.html" class="btn">Ver perfil</a> -->
+
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+             'Dom António Francisco Jaca, S.V.D..', 
+            'Bispo Diocesano de Benguela',
+             'img/bispodiocesano.png',
+            'Dom António Francisco Jaca, S.V.D.. é o Bispo Diocesano de Benguela, responsável pela orientação pastoral, espiritual e administrativa da Diocese.')">
+            Ver perfil
+        </button>
+        </div>
+
+
+        <div class="curia-card">
+            <img src="img/Pe feliciano.png" alt="Vigário Geral">
+            <h3>Pe. Feliciano Palanga</h3>
+            <span>Vigário Geral</span>
+            <p>Colabora diretamente com o Bispo na governação da Diocese.</p>
+            
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+            'Pe. João',
+            'Vigário Geral',
+            'img/Pe feliciano.png',
+            'O Vigário Geral auxilia o Bispo na administração pastoral da Diocese.'
+        )">
+        Ver perfil
+        </button>
+
+        </div>
+
+        <div class="curia-card">
+            <img src="img/Padre Tito.png" alt="Chanceler">
+            <h3>Pe. Tito Kamati Ngungu</h3>
+            <span>Chanceler</span>
+            <p>Responsável pelos arquivos e documentos oficiais.</p>
+           
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+            'Pe. Tito Kamati Ngungu',
+            'Chanceler',
+            'img/Padre Tito.png',
+            'Responsável pelos arquivos e documentos oficiais..'
+        )">
+        Ver perfil
+        </button>
+
+        </div>
+
+        <div class="curia-card">
+            <img src="img/Padre Raimundo.jpg" alt="Ecónomo">
+            <h3>Pe. Raimundo Quintas Alberto</h3>
+            <span>Ecónomo</span>
+            <p>Administra os bens económicos da Diocese.</p>
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+            'Pe. Raimundo Quintas Alberto',
+            'Ecónomo',
+            'img/Padre Raimundo.jpg',
+            'Administra os bens económicos da Diocese.'
+        )">
+        Ver perfil
+        </button>
+
+        </div>
+
+        <div class="curia-card">
+            <img src="img/padre Mauricio.jpeg" alt="Vice-Ecónomo">
+            <h3>Pe. Mauricio Adelino Gomes</h3>
+            <span>Vice-Ecónomo</span>
+            <p>Apoia a gestão financeira da Diocese.</p>
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+            'Pe. N',
+            'Vice-Ecónomo',
+            'img/padre Mauricio.png',
+            'Apoia a gestão financeira da Diocese.'
+        )">
+        Ver perfil
+        </button>
+
+        </div>
+
+        <div class="curia-card">
+            <img src="img/Padre Aurio.jpg" alt="Secretário do Prelado">
+            <h3>Pe. Auro Eridson da Graça</h3>
+            <span>Secretário do Prelado</span>
+            <p>Coordena a agenda e as correspondências episcopal.</p>
+            <button class="btn" style="cursor:pointer;" onclick="abrirPerfil(
+            'Pe. Auro Eridson da Graça',
+            'Secretário do Prelado',
+            'img/Padre Aurio.jpg',
+            'Coordena a agenda e as correspondências episcopal.'
+        )">
+        Ver perfil
+        </button>
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+<p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+<p>&copy; 2025 Diocese de Benguela</p>
+</footer>
+
+<!-- MODAL PERFIL -->
+<div class="modal" id="perfilModal">
+    <div class="modal-content">
+        <span class="close" onclick="fecharPerfil()">&times;</span>
+
+        <div class="perfil-box">
+            <img id="perfilImg" src="">
+            <div>
+                <h2 id="perfilNome"></h2>
+                <span id="perfilCargo"></span>
+            </div>
+        </div>
+
+        <p id="perfilTexto"></p>
+    </div>
+</div>
+
+<script>
+function abrirPerfil(nome, cargo, imagem, texto){
+    document.getElementById('perfilNome').innerText = nome;
+    document.getElementById('perfilCargo').innerText = cargo;
+    document.getElementById('perfilImg').src = imagem;
+    document.getElementById('perfilTexto').innerText = texto;
+
+    document.getElementById('perfilModal').style.display = 'flex';
+}
+
+function fecharPerfil(){
+    document.getElementById('perfilModal').style.display = 'none';
+}
+
+/* Fechar clicando fora */
+window.onclick = function(e){
+    const modal = document.getElementById('perfilModal');
+    if(e.target === modal){
+        modal.style.display = 'none';
+    }
+}
+</script>
+
+<script>
+document.querySelectorAll('.btn').forEach(botao=>{
+    botao.addEventListener('click', function(e){
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+        ripple.style.top  = (e.clientY - rect.top  - size/2) + 'px';
+
+        this.appendChild(ripple);
+
+        setTimeout(()=> ripple.remove(), 600);
+    });
+});
+</script>
+
+
+</body>
+</html>

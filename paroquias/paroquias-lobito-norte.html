@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicons/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+<title>Paróquias – Arciprestado do Lobito Norte</title>
+
+<style>
+:root {
+    --cor-principal: #765e32;
+    --cor-secundaria: #ffd700;
+    --cor-escura: #4a3416;
+    --cor-fundo: #f4f4f4;
+}
+
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--cor-fundo);
+    color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: var(--cor-principal);
+    padding: 22px 15px;
+    text-align: center;
+}
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+header h1 a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+header h1 a:hover {
+    opacity: 0.9;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+h2 {
+    color: var(--cor-principal);
+    border-bottom: 3px solid var(--cor-secundaria);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+/* ================= PESQUISA ================= */
+.pesquisa-box {
+    max-width: 500px;
+    margin: 25px auto 35px;
+    padding: 0 10px;
+}
+#pesquisaParoquia {
+    width: 100%;
+    padding: 14px 22px;
+    font-size: 16px;
+    border-radius: 50px;
+    border: 2px solid var(--cor-principal);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+#pesquisaParoquia:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+}
+
+/* ================= GRID E CARDS ================= */
+.grid-paroquia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+.card-paroquia {
+    background: #fafafa;
+    border-radius: 14px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    padding: 20px 20px 75px; /* Espaço fixo inferior para o botão */
+    position: relative;
+    transition: transform 0.2s;
+}
+.card-paroquia:hover {
+    transform: translateY(-2px);
+}
+
+.nome-paroquia {
+    margin: 0 0 12px;
+    color: var(--cor-escura);
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 2px solid var(--cor-secundaria);
+    padding-bottom: 6px;
+}
+.info {
+    font-size: 0.95em;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+/* ================= BOTÃO FIXO ================= */
+.btn-padre {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--cor-principal);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 0;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.btn-padre:hover {
+    background: #5e4724;
+}
+.icon-padre {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+
+/* ================= MODAL ================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+.modal-conteudo {
+    background: #fff;
+    width: 90%;
+    max-width: 460px;
+    border-radius: 14px;
+    padding: 25px;
+    position: relative;
+    animation: zoom 0.3s ease;
+}
+@keyframes zoom {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.modal h3 {
+    margin-top: 0;
+    color: var(--cor-principal);
+    border-bottom: 2px solid var(--cor-secundaria);
+    padding-bottom: 8px;
+    padding-right: 20px;
+}
+.modal ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+.modal li {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+.fechar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+}
+.fechar:hover {
+    color: #333;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: var(--cor-principal);
+    color: #fff;
+    text-align: center;
+    padding: 20px 15px;
+    margin-top: 50px;
+}
+footer p {
+    margin: 5px 0;
+}
+
+/* ================= RESPONSIVIDADE UNIFICADA ================= */
+@media (max-width: 992px) {
+    .container {
+        margin: 20px;
+        padding: 22px;
+    }
+    header h1 {
+        font-size: 1.5em;
+    }
+    .pesquisa-box {
+        max-width: 100%;
+        margin: 18px auto 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+    .container {
+        margin: 12px;
+        padding: 18px;
+        border-radius: 10px;
+    }
+    h2 {
+        font-size: 1.2em;
+        text-align: center;
+    }
+    .grid-paroquia {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .card-paroquia {
+        padding-bottom: 75px;
+    }
+    .pesquisa-box {
+        max-width: 100%;
+        margin: 15px auto 25px;
+    }
+    #pesquisaParoquia {
+        font-size: 15px;
+        padding: 12px 18px;
+        border-radius: 30px;
+    }
+    .btn-padre {
+        bottom: 16px;
+        padding: 11px 0;
+        border-radius: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1><a href="../index.html">Arciprestado do Lobito Norte</a></h1>
+</header>
+
+<main class="container">
+
+    <h2>Paróquias, Missões e Comunidades</h2>
+
+    <div class="pesquisa-box">
+        <input 
+            type="text" 
+            id="pesquisaParoquia" 
+            placeholder="Pesquisar por paróquia, sacerdote ou local..."
+            onkeyup="filtrarParoquias()"
+        >
+    </div>
+
+    <p id="nenhumaParoquia" style="display:none; text-align:center; color:#999; font-size:1.1em;">
+        ❌ Nenhuma informação encontrada
+    </p>
+
+    <section class="grid-paroquia">
+
+        <!-- PARÓQUIA 1 -->
+        <article class="card-paroquia" data-padres="Pedro Kakulu Wambu Miguel Pequenino Paulo Domingos Adriano Cossengue Mutali Kassima">
+            <h3 class="nome-paroquia">Paróquia Santa Cruz</h3>
+            <p class="info"><strong>Localização:</strong> Santa Cruz</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia Santa Cruz', [
+                'Pe. Pedro Kakulu Wambu – Pároco',
+                'Pe. Miguel Pequenino – Vigário Paroquial', 
+                'Pe. Paulo Domingos – Vigário Paroquial',
+                'Pe. Adriano Cossengue Mutali Kassima – Vigário Paroquial' 
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 2 -->
+        <article class="card-paroquia" data-padres="João de Jesus Marques Paul Wakoli Waswa">
+            <h3 class="nome-paroquia">Paróquia São João Baptista</h3>
+            <p class="info"><strong>Localização:</strong> São João – Lobito</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São João Baptista', [
+                'Pe. João de Jesus Marques, CSSp – Pároco',
+                'Pe. Paul Wakoli Waswa, CSSp – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 3 -->
+        <article class="card-paroquia" data-padres="Pedro Gabriel Tchombela Gabriel José Mussungu José Tchimbuto Tchitetele Gonçalves">
+            <h3 class="nome-paroquia">Paróquia São Paulo – Bela Vista</h3>
+            <p class="info"><strong>Localização:</strong> Bela Vista – Lobito</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Paulo - Bela Vista', [
+                'Pe. Pedro Gabriel Tchombela – Pároco', 
+                'Pe. Gabriel José Mussungu – Vigário Paroquial',
+                'Pe. José Tchimbuto Tchitetele Gonçalves – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 4 -->
+        <article class="card-paroquia" data-padres="João Gonçalves Ndele Isaac Kapoko Sambanda">
+            <h3 class="nome-paroquia">Paróquia João Paulo II – Bela Vista</h3>
+            <p class="info"><strong>Localização:</strong> Bela Vista – Renda</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia João Paulo II – Bela Vista', [
+                'Pe. João Gonçalves Ndele – Pároco', 
+                'Pe. Isaac Kapoko Sambanda – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 5 -->
+        <article class="card-paroquia" data-padres="Alberto João Baptista Guilherme Jaime Catumbela Mbume Eugénio Caterça Cavaco Daniel Tanda">
+            <h3 class="nome-paroquia">Paróquia São Martinho de Lima</h3>
+            <p class="info"><strong>Localização:</strong> Alto-Liro</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Martinho de Lima', [
+                'Pe. Alberto João Baptista Guilherme – Pároco', 
+                'Pe. Jaime Catumbela Mbume – Vigário Paroquial', 
+                'Diác. Eugénio Caterça Cavaco', 
+                'Pe. Daniel Tanda' 
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 6 -->
+        <article class="card-paroquia" data-padres="Rafael Jamba Albino Segunda Alexandre Calepa Dulo Katiavala">
+            <h3 class="nome-paroquia">Paróquia São Francisco Xavier</h3>
+            <p class="info"><strong>Localização:</strong> Lixeira – Lobito</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Francisco Xavier – Lixeira Lobito', [
+                'Pe. Rafael Jamba – Pároco', 
+                'Pe. Albino Segunda – Vigário Paroquial', 
+                'Diác. Alexandre Calepa Dulo Katiavala'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 7 -->
+        <article class="card-paroquia" data-padres="José Brinco Moisés João Tchilumbu Eugénio Uhumwe Wango">
+            <h3 class="nome-paroquia">Paróquia São Mateus – Centralidade</h3>
+            <p class="info"><strong>Localização:</strong> Centralidade do Lobito – Bloco F</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Mateus - Centralidade', [
+                'Pe. José Brinco – Pároco', 
+                'Pe. Moisés João Tchilumbu – Vigário Paroquial',
+                'Pe. Eugénio Uhumwe Wango – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 8 -->
+        <article class="card-paroquia" data-padres="Sebastião Mandandji José Chico">
+            <h3 class="nome-paroquia">Paróquia Santo André – Ténis</h3>
+            <p class="info"><strong>Localização:</strong> Ténis</p>
+            <button class="btn-padre" onclick="abrirPadres(' Paróquia Santo André-Ténis', [
+                'Pe. Sebastião Mandandji – Pároco', 
+                'Pe. José Chico – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 9 -->
+        <article class="card-paroquia" data-padres="Quintino Kalianguila João António Kwanza Manheke">
+            <h3 class="nome-paroquia">Paróquia São Joaquim – Biópio</h3>
+            <p class="info"><strong>Localização:</strong> Biópio</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Joaquim – Biópio', [
+                'Pe. Quintino Kalianguila – Pároco',
+                'Pe. João António Kwanza Manheke – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 10 -->
+        <article class="card-paroquia" data-padres="Altino Vendelino de Carvalho Chilanda Evaristo Manuel Tchinene João Baptista José">
+            <h3 class="nome-paroquia">Paróquia São Carlos Lwanga – Canjala</h3>
+            <p class="info"><strong>Localização:</strong> Canjala</p>
+            <button class="btn-padre" onclick="abrirPadres('Paróquia São Carlos Lwanga – Canjala', [
+                'Pe. Altino Vendelino de Carvalho Chilanda – Pároco', 
+                'Pe. Evaristo Manuel Tchinene – Vigário Paroquial',
+                'Diác. João Baptista José'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 11 -->
+        <article class="card-paroquia" data-padres="Raul Kanivete Tomás Candieiro">
+            <h3 class="nome-paroquia">Quase-Paróquia São Lucas Evangelista</h3>
+            <p class="info"><strong>Localização:</strong> Kulango</p>
+            <button class="btn-padre" onclick="abrirPadres('Quase-Paróquia São Lucas Evangelista - Kulañgo', [
+                'Pe. Raul Kanivete – Pároco', 
+                'Pe. Tomás Candieiro – Vigário Paroquial'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+        <!-- PARÓQUIA 12 -->
+        <article class="card-paroquia" data-padres="Daniel Tanda">
+            <h3 class="nome-paroquia">Centro Autónomo de Santa Inês</h3>
+            <p class="info"><strong>Localização:</strong> Alto-Liro</p>
+            <button class="btn-padre" onclick="abrirPadres('Centro-Autônomo de Santa Inês – Bela Vista', [
+                'Pe. Daniel Tanda – Pároco'
+            ])">
+                <svg class="icon-padre" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/></svg>
+                Padres
+            </button>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    <p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+    <p>&copy; 2026 Diocese de Benguela</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modalPadres" onclick="fecharModal(event)">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <h3 id="modalTitulo"></h3>
+        <ul id="listaPadresModal"></ul>
+    </div>
+</div>
+
+<script>
+function abrirPadres(titulo, padres){
+    document.getElementById("modalTitulo").innerText = titulo;
+    const lista = document.getElementById("listaPadresModal");
+    lista.innerHTML = "";
+
+    padres.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        lista.appendChild(li);
+    });
+
+    document.getElementById("modalPadres").style.display = "flex";
+}
+
+function fecharModal(e){
+    if(!e || e.target.id === "modalPadres" || e.target.className === "fechar"){
+        document.getElementById("modalPadres").style.display = "none";
+    }
+}
+
+function filtrarParoquias(){
+    const texto = document.getElementById("pesquisaParoquia").value.toLowerCase().trim();
+    const cards = document.querySelectorAll(".card-paroquia");
+    const msg = document.getElementById("nenhumaParoquia");
+    let encontrados = 0;
+
+    cards.forEach(card => {
+        const nomeParoquia = card.querySelector(".nome-paroquia").innerText.toLowerCase();
+        const localizacao = card.querySelector(".info").innerText.toLowerCase();
+        const padres = (card.getAttribute("data-padres") || "").toLowerCase();
+
+        if(nomeParoquia.includes(texto) || padres.includes(texto) || localizacao.includes(texto)){
+            card.style.display = "";
+            encontrados++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    msg.style.display = encontrados === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

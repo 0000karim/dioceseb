@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diocese de Benguela</title>
+<style>
+/* =========================
+   ESTILOS GERAIS
+========================= */
+body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:#f7f7f7;
+    color:#444;
+}
+a{text-decoration:none}
+
+/* =========================
+   CABEÇALHO COM LOGO
+========================= */
+header{
+    background:#765e32b7;
+    padding:15px;
+}
+.header-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+}
+header h1{
+    margin:0;
+    color:#ffd700;
+    font-size:2.4em;
+}
+.logo{
+    height:60px;
+    width:auto;
+}
+
+/* =========================
+   NAVEGAÇÃO e SUBMENU
+========================= */
+nav{
+    background:#765e32;
+}
+nav ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-wrap:wrap;
+}
+nav ul li{
+    position:relative;
+}
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:#fff;
+}
+nav ul li a:hover{
+    background:#ffd700;
+    color:#765e32;
+}
+nav ul li ul{
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#765e32;
+    min-width:220px;
+    display:none;
+    z-index:999;
+}
+nav ul li ul li a{
+    padding:12px 15px;
+    font-size:0.95em;
+}
+nav ul li:hover > ul{
+    display:block;
+}
+nav ul li ul li{
+    position:relative;
+}
+nav ul li ul li ul{
+    top:0;
+    left:100%;
+    background:#765e32d4;
+    display:none;
+    min-width:220px;
+}
+nav ul li ul li:hover > ul{
+    display:block;
+}
+
+/* =========================
+   CARROSSEL
+========================= */
+.carousel{
+    position:relative;
+    overflow:hidden;
+    height:590px;
+    display:flex;
+}
+.carousel-track{
+    display:flex;
+    height:100%;
+    flex:1;
+    transition:transform .8s ease;
+}
+.carousel-slide{
+    min-width:100%;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+.slide-content{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+.slide-content h2{
+    color:#ffd700;
+    font-size:2.8em;
+}
+.slide-content p{
+    font-size:1.3em;
+    margin-bottom:20px;
+}
+
+/* Botões */
+.btn{
+    padding:12px 28px;
+    border-radius:50px;
+    color:#fff;
+    font-weight:bold;
+}
+.btn-verde{background:#4caf50}
+.btn-laranja{background:#ff9800}
+
+/* Controlos */
+.carousel-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.5);
+    color:#fff;
+    border:none;
+    font-size:30px;
+    padding:8px 12px;
+    cursor:pointer;
+}
+.prev{left:10px}
+.next{right:10px}
+.carousel-dots{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+}
+.dot{
+    width:12px;
+    height:12px;
+    background:#ccc;
+    display:inline-block;
+    border-radius:50%;
+    margin:4px;
+    cursor:pointer;
+}
+.dot.active{background:#ffd700}
+
+/* =========================
+   DESTAQUES FLUTUANTE COM SCROLL
+========================= */
+.destaques-overlay{
+    position:sticky;      
+    top:20px;            
+    width:290px;          
+    max-height:590px;     /* Altura igual ao carrossel */
+    background:rgba(255,255,255,0.95);
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.3);
+    z-index:10;
+    margin-left:20px;
+    overflow-y:auto;       /* Scroll vertical */
+    scroll-behavior:smooth; /* Rolagem suave */
+}
+
+/* Scrollbar moderna */
+.destaques-overlay::-webkit-scrollbar {
+    width:8px;
+}
+.destaques-overlay::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+    border-radius:4px;
+}
+.destaques-overlay::-webkit-scrollbar-thumb {
+    background: rgba(100,100,100,0.3);
+    border-radius:4px;
+}
+.destaques-overlay::-webkit-scrollbar-thumb:hover {
+    background: rgba(100,100,100,0.6);
+}
+
+.destaques-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+}
+.destaque-card{
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+.destaque-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+.destaque-card img{
+    width:100%;
+    height:100px; 
+    object-fit:cover;
+}
+.destaque-card-content{
+    padding:8px;
+}
+.destaque-card-content h3{
+    margin:5px 0;
+    font-size:0.95em;
+    color:#765e32;
+}
+.destaque-card-content p{
+    margin:0 0 3px;
+    font-size:0.85em;
+}
+.destaque-card-content span{
+    display:block;
+    font-weight:bold;
+    color:#4caf50;
+    font-size:0.8em;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+h2{
+    color:#765e32;
+    border-bottom:3px solid #ffd700;
+    padding-bottom:8px;
+}
+
+/* =========================
+   LEITURAS DIÁRIAS
+========================= */
+.leituras{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    margin-top:30px;
+}
+.leitura{
+    flex:1 1 45%;
+    background:#f9f9f9;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+.leitura h3{
+    margin-top:0;
+    color:#765e32;
+}
+.leitura p{
+    line-height:1.5;
+}
+/* =========================
+   ABAS – LEITURAS
+========================= */
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+.tab-btn{
+    padding:10px 20px;
+    border:none;
+    background:#ddd;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:6px;
+}
+.tab-btn.active{
+    background:#765e32;
+    color:#fff;
+}
+
+.tab-content{
+    display:none;
+}
+.tab-content.active{
+    display:block;
+}
+
+/* =========================
+   CARDS DE LEITURAS
+========================= */
+.cards-leituras{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card-leitura{
+    background:#f9f9f9;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+.card-leitura h4{
+    margin-top:0;
+    color:#765e32;
+    border-bottom:2px solid #ffd700;
+    padding-bottom:5px;
+}
+.card-leitura p{
+    font-size:0.95em;
+    line-height:1.5;
+}
+
+/* .menu{
+    background:#3b2a14;
+    padding:15px;
+    text-align:center;
+}
+.menu a{
+    color:#fff;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.menu a:hover{
+    text-decoration:underline;
+} */
+
+
+/* =========================
+   RODAPÉ
+========================= */
+footer{
+    background:#765e32;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:1024px){
+    .destaques-overlay{
+        position:static; 
+        width:100%;
+        margin-bottom:20px;
+        box-shadow:none;
+    }
+}
+@media(max-width:768px){
+    .slide-content h2{font-size:1.8em}
+    .slide-content p{font-size:1.1em}
+    .destaque-card img{height:140px}
+    .header-content{
+        flex-direction:column;
+        gap:10px;
+    }
+    .logo{
+        height:50px;
+    }
+    .leitura{
+        flex:1 1 100%;
+    }
+}
+
+/* =========================
+   MENU RESPONSIVO
+========================= */
+.menu-toggle{
+    display:none;
+    background:#765e32;
+    color:#fff;
+    font-size:26px;
+    padding:10px 15px;
+    border:none;
+    cursor:pointer;
+    width:100%;
+    text-align:left;
+}
+
+@media(max-width:768px){
+    nav ul{
+        flex-direction:column;
+        display:none;
+    }
+    nav ul.show{
+        display:flex;
+    }
+    nav ul li ul{
+        position:static;
+    }
+    nav ul li ul li ul{
+        position:static;
+    }
+    .menu-toggle{
+        display:block;
+    }
+}
+
+@media(max-width:768px){
+    .carousel{
+        flex-direction:column;
+        height:auto;
+    }
+    .carousel-slide{
+        height:320px;
+    }
+    .destaques-overlay{
+        width:100%;
+        margin:20px 0 0 0;
+        max-height:none;
+    }
+}
+
+@media(max-width:480px){
+    header h1{
+        font-size:1.6em;
+        text-align:center;
+    }
+    .slide-content h2{
+        font-size:1.4em;
+    }
+    .slide-content p{
+        font-size:1em;
+    }
+    .container{
+        padding:15px;
+    }
+}
+
+nav ul li ul{
+    display:none;
+}
+
+nav ul li.open > ul{
+    display:block;
+}
+
+nav ul{
+    transition:max-height .4s ease;
+}
+
+nav ul li ul{
+    animation:slideDown .35s ease;
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   MENU RESPONSIVO MELHORADO
+========================= */
+
+.menu-toggle{
+    display:none;
+    background:#765e32;
+    color:#fff;
+    padding:14px 18px;
+    font-size:18px;
+    border:none;
+    cursor:pointer;
+    width:100%;
+    text-align:left;
+}
+
+/* Desktop */
+nav ul{
+    display:flex;
+}
+
+/* Submenu desktop */
+nav ul li:hover > .submenu{
+    display:block;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    nav ul{
+        flex-direction:column;
+        display:none;
+        background:#765e32;
+    }
+
+    nav ul.open{
+        display:flex;
+        animation:menuSlide .35s ease;
+    }
+
+    @keyframes menuSlide{
+        from{opacity:0; transform:translateY(-10px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    .submenu{
+        display:none;
+        background:#6b552c;
+        padding-left:15px;
+    }
+
+    .menu-item.open > .submenu{
+        display:block;
+        animation:submenuSlide .3s ease;
+    }
+
+    @keyframes submenuSlide{
+        from{opacity:0; transform:translateY(-6px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    .arrow{
+        float:right;
+        transition:transform .3s ease;
+    }
+
+    .menu-item.open .arrow{
+        transform:rotate(90deg);
+    }
+}
+a:focus, button:focus{
+    outline:3px solid #ffd700;
+    outline-offset:3px;
+}
+
+/* =========================
+   SUBMENU POR CLIQUE
+========================= */
+
+.submenu{
+    display:none;
+    background:#6b552c;
+    padding-left:15px;
+}
+
+.menu-item.open > .submenu{
+    display:block;
+    animation:submenuFade .25s ease;
+}
+
+@keyframes submenuFade{
+    from{
+        opacity:0;
+        transform:translateY(-6px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.arrow{
+    float:right;
+    transition:transform .3s ease;
+}
+
+.menu-item.open .arrow{
+    transform:rotate(90deg);
+}
+
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <img src="logodioce.png" alt="Logo da Diocese" class="logo">
+    <h1>Diocese de Benguela</h1>
+  </div>
+</header>
+
+<!-- =========================
+   NAVEGAÇÃO e SUBMENU
+========================= -->
+<!-- <nav class="menu"> -->
+    <nav>
+<ul>
+    <li><a href="index.html" >Início</a></li>
+
+   <li class="menu-item">
+    <a href="#" class="submenu-toggle">
+        Cúria <span class="arrow"></span>
+    </a>
+    <ul class="submenu">
+        <li><a href="#">Vigários Episcopais</a></li>
+        <li><a href="#">Colégio dos Consultores</a></li>
+        <li><a href="#">Conselho Presbiteral</a></li>
+        <li><a href="#">Reitores</a></li>
+    </ul>
+</li>
+
+
+    <li class="menu-item">
+        <a href="#" class="submenu-toggle">Sacerdotes <span class="arrow"></span> </a>
+        <ul>
+            <li><a href="#">Clero Diocesano</a></li>
+            <li>
+                <a href="#">Clero Religioso </a>
+                <ul>
+                    <li><a href="#">Saletinos</a></li>
+                    <li><a href="#">Calabrianos</a></li>
+                    <li><a href="#">Espiritanos</a></li>
+                    <li><a href="#">Salesianos</a></li>
+                    <li><a href="#">Agostinianos</a></li>
+                    <li><a href="#">Verbitas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#" class="submenu-toggle">Religiosas <span class="arrow"></span></a>
+        <ul>
+            <li>
+                <!-- <a href="#">Congregações ▸</a> -->
+                <a href="#">Congregações </a>
+                <ul>
+                    <li><a href="#">Catarinas</a></li>
+                    <li><a href="#">Saletinas</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="submenu-toggle">Comunidades </a>
+                <ul>
+                    <li><a href="#">Filhas de ....</a></li>
+                    <li><a href="#">Vicentinas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#" class="submenu-toggle">Secretariados <span class="arrow"></span> </a>
+        <ul>
+            <li><a href="#">Pastoral Juvenil</a></li>
+            <li><a href="#">Pastoral Familiar</a></li>
+            <li><a href="#">Secretariado de Catequese</a></li>
+            <li><a href="#">Secretariado de Liturgia</a></li>
+            <li><a href="#">Cáritas</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#" class="submenu-toggle">Associações <span class="arrow"></span></a>
+        <ul>
+            <li><a href="#">Escutismo Católico</a></li>
+            <li><a href="#">Movimentos Marianos</a></li>
+            <li><a href="#">Movimentos Eucarísticos</a></li>
+            <li><a href="#">Promaica</a></li>
+            <li><a href="#">OMP</a></li>
+        </ul>
+    </li>
+
+     <li>
+        <a href="#" class="submenu-toggle">Instituições <span class="arrow"></span></a>
+        <ul>
+            <li><a href="#">Escolas Missionárias</a></li>
+            <li><a href="#">Institutos Politécnicos</a></li>
+            <li><a href="#">Seminários</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#" class="submenu-toggle">Paróquias <span class="arrow"></span></a>
+        <ul>
+            <li><a href="#">Lobito Norte</a></li>
+            <li><a href="#">Lobito Sul</a></li>
+            <li><a href="#">Benguela Norte</a></li>
+            <li><a href="#">Benguela Sul</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+<button class="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false">
+    ☰
+</button>
+
+
+<!-- CARROSSEL COM DESTAQUES -->
+<section class="carousel">
+  <div class="carousel-track">
+    <div class="carousel-slide" style="background-image:url('img/beng.png')">
+      <div class="slide-content">
+        <h2>Bem-vindo à Diocese</h2>
+        <p>Uma Igreja viva ao serviço da fé</p>
+      </div>
+    </div>
+    <div class="carousel-slide" style="background-image:url('img/beng02.png')">
+      <div class="slide-content">
+        <h2>Servir com Amor</h2>
+        <p>Pastorais e movimentos</p>
+      </div>
+    </div>
+    <div class="carousel-slide" style="background-image:url('img/beng03.png')">
+      <div class="slide-content">
+        <h2>Centro sócio pastoral</h2>
+        <p>A sua partilha sustenta a missão</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-btn prev">&#10094;</button>
+  <button class="carousel-btn next">&#10095;</button>
+  <div class="carousel-dots"></div>
+
+  <!-- DESTAQUES FLUTUANTE -->
+  <section class="destaques-overlay">
+    <h2>Destaques da Semana</h2>
+    <div class="destaques-grid">
+      <div class="destaque-card">
+        <img src="img/Retiro Espiritual.webp" alt="Retiro Espiritual">
+        <div class="destaque-card-content">
+          <h3>Retiro Espiritual</h3>
+          <p>Momentos de oração e reflexão.</p>
+          <span>18 e 19 de Dezembro</span>
+        </div>
+      </div>
+      <div class="destaque-card">
+        <img src="img/Missa das Famílias.jpg" alt="Missa das Famílias">
+        <div class="destaque-card-content">
+          <h3>Missa das Famílias</h3>
+          <p>Celebração dedicada às famílias.</p>
+          <span>Domingo às 10h00</span>
+        </div>
+      </div>
+      <div class="destaque-card">
+        <img src="img/Ação Solidária.jpg" alt="Ação Solidária">
+        <div class="destaque-card-content">
+          <h3>Ação Solidária</h3>
+          <p>Recolha de alimentos para os mais necessitados.</p>
+          <span>Toda a semana</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<main class="container" id="inicio">
+<!-- LEITURAS DIÁRIAS -->
+<section id="leituras">
+<h2>Leituras Diárias</h2>
+
+<!-- ABAS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="openTab('pt')">Português</button>
+    <button class="tab-btn" onclick="openTab('umb')">Umbundu</button>
+</div>
+
+<!-- PORTUGUÊS -->
+<div id="pt" class="tab-content active">
+    <div class="cards-leituras">
+        <div class="card-leitura">
+            <h4>📖 Leitura I</h4>
+            <p>Leitura do Livro do Êxodo:  
+            “Eu sou o Senhor teu Deus que te fez sair da terra do Egipto.”</p>
+        </div>
+
+        <div class="card-leitura">
+            <h4>🎶 Salmo</h4>
+            <p>Salmo Responsorial:  
+            “O Senhor é meu pastor, nada me faltará.”</p>
+        </div>
+
+        <div class="card-leitura">
+            <h4>✝️ Evangelho</h4>
+            <p>Evangelho de Nosso Senhor Jesus Cristo segundo São João:  
+            “Amai-vos uns aos outros como Eu vos amei.”</p>
+        </div>
+    </div>
+</div>
+
+<!-- UMBUNDU -->
+<div id="umb" class="tab-content">
+    <div class="cards-leituras">
+        <div class="card-leitura">
+            <h4>📖 Leitura I</h4>
+            <p>Okulya k’Etuku lya Mose:  
+            “Ami ndili Yehova, Kalunga wove.”</p>
+        </div>
+
+        <div class="card-leitura">
+            <h4>🎶 Salmo</h4>
+            <p>Salmo:  
+            “Yehova eye kalunga wami, kosi koci ndingala.”</p>
+        </div>
+
+        <div class="card-leitura">
+            <h4>✝️ Evangelho</h4>
+            <p>Evangelho ya Yesu Kristu:  
+            “Liyongoleleni umwe nomwe, nga ndyami ndiyongola.”</p>
+        </div>
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+<p>&copy; 2025 Diocese de Benguela</p>
+</footer>
+
+<script>
+const track=document.querySelector('.carousel-track');
+const slides=document.querySelectorAll('.carousel-slide');
+const dotsContainer=document.querySelector('.carousel-dots');
+let index=0;
+
+slides.forEach((_,i)=>{
+    const dot=document.createElement('span');
+    dot.className='dot'+(i===0?' active':'');
+    dot.onclick=()=>goTo(i);
+    dotsContainer.appendChild(dot);
+});
+
+const dots=document.querySelectorAll('.dot');
+
+function goTo(i){
+    index=i;
+    track.style.transform=`translateX(-${index*100}%)`;
+    dots.forEach(d=>d.classList.remove('active'));
+    dots[index].classList.add('active');
+}
+
+document.querySelector('.next').onclick=()=>goTo((index+1)%slides.length);
+document.querySelector('.prev').onclick=()=>goTo((index-1+slides.length)%slides.length);
+
+setInterval(()=>goTo((index+1)%slides.length),5000);
+</script>
+<script>
+function openTab(tabId){
+    document.querySelectorAll('.tab-content').forEach(tab=>{
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+<script>
+function toggleMenu(){
+    document.querySelector("nav ul").classList.toggle("show");
+}
+</script>
+
+<script>
+document.querySelectorAll(".has-submenu").forEach(link=>{
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+        const li = this.parentElement;
+        li.classList.toggle("open");
+    });
+});
+</script>
+
+<script>
+const menuBtn = document.querySelector(".menu-toggle");
+const menu = document.querySelector("nav ul");
+const submenuLinks = document.querySelectorAll(".submenu-toggle");
+
+menuBtn.addEventListener("click", ()=>{
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", !expanded);
+    menu.classList.toggle("open");
+});
+
+/* Submenus */
+submenuLinks.forEach(link=>{
+    link.addEventListener("click", e=>{
+        e.preventDefault();
+        const item = link.parentElement;
+
+        /* fecha os outros */
+        document.querySelectorAll(".menu-item").forEach(i=>{
+            if(i !== item) i.classList.remove("open");
+        });
+
+        item.classList.toggle("open");
+    });
+});
+</script>
+
+
+<script>
+/* Abrir / fechar submenu ao clicar */
+document.querySelectorAll(".submenu-toggle").forEach(link=>{
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+
+        const item = this.parentElement;
+
+        /* fecha outros submenus */
+        document.querySelectorAll(".menu-item").forEach(i=>{
+            if(i !== item) i.classList.remove("open");
+        });
+
+        /* alterna o actual */
+        item.classList.toggle("open");
+    });
+});
+
+/* Fechar submenu ao clicar fora */
+document.addEventListener("click", function(e){
+    const menu = document.querySelector("nav");
+    if(!menu.contains(e.target)){
+        document.querySelectorAll(".menu-item").forEach(i=>{
+            i.classList.remove("open");
+        });
+    }
+});
+</script>
+
+
+</body>
+</html>

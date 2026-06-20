@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diocese de Benguela</title>
+
+<style>
+/* =========================
+   ESTILOS GERAIS
+========================= */
+body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:#f7f7f7;
+    color:#444;
+}
+a{text-decoration:none}
+
+/* =========================
+   CABEÇALHO COM LOGO
+========================= */
+header{
+    background:#765e32b7;
+    padding:15px;
+}
+.header-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px; /* Espaço entre logo e título */
+}
+header h1{
+    margin:0;
+    color:#ffd700;
+    font-size:2.4em;
+}
+.logo{
+    height:60px;
+    width:auto;
+}
+
+/* =========================
+   NAVEGAÇÃO e SUBMENU
+========================= */
+nav{
+    background:#765e32;
+}
+nav ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-wrap:wrap;
+}
+nav ul li{
+    position:relative;
+}
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:#fff;
+}
+nav ul li a:hover{
+    background:#ffd700;
+    color:#765e32;
+}
+
+/* SUBMENU */
+nav ul li ul{
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#765e32;
+    min-width:220px;
+    display:none;
+    z-index:999;
+}
+nav ul li ul li a{
+    padding:12px 15px;
+    font-size:0.95em;
+}
+nav ul li:hover > ul{
+    display:block;
+}
+
+/* Submenus de segundo nível */
+nav ul li ul li{
+    position:relative;
+}
+
+nav ul li ul li ul{
+    top:0;
+    left:100%;
+    background:#765e32d4;
+    display:none;
+    min-width:220px;
+}
+
+nav ul li ul li:hover > ul{
+    display:block;
+}
+
+nav ul li ul li a{
+    position:relative;
+}
+
+/* =========================
+   CARROSSEL
+========================= */
+.carousel{
+    position:relative;
+    overflow:hidden;
+    height:590px;
+}
+.carousel-track{
+    display:flex;
+    height:100%;
+    transition:transform .8s ease;
+}
+.carousel-slide{
+    min-width:100%;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+.slide-content{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+.slide-content h2{
+    color:#ffd700;
+    font-size:2.8em;
+}
+.slide-content p{
+    font-size:1.3em;
+    margin-bottom:20px;
+}
+
+/* Botões */
+.btn{
+    padding:12px 28px;
+    border-radius:50px;
+    color:#fff;
+    font-weight:bold;
+}
+.btn-verde{background:#4caf50}
+.btn-laranja{background:#ff9800}
+
+/* Controlos */
+.carousel-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.5);
+    color:#fff;
+    border:none;
+    font-size:30px;
+    padding:8px 12px;
+    cursor:pointer;
+}
+.prev{left:10px}
+.next{right:10px}
+
+.carousel-dots{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+}
+.dot{
+    width:12px;
+    height:12px;
+    background:#ccc;
+    display:inline-block;
+    border-radius:50%;
+    margin:4px;
+    cursor:pointer;
+}
+.dot.active{background:#ffd700}
+
+/* =========================
+   CONTEÚDO
+========================= */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+
+/* Títulos */
+h2{
+    color:#1a237e;
+    border-bottom:3px solid #ffd700;
+    padding-bottom:8px;
+}
+
+/* =========================
+   DESTAQUES DA SEMANA
+========================= */
+.destaques-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin:20px 0;
+}
+.destaque-card{
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+.destaque-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+.destaque-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.destaque-card-content{
+    padding:15px;
+}
+.destaque-card-content h3{
+    margin:10px 0 5px;
+    color:#1a237e;
+}
+.destaque-card-content p{
+    margin:0 0 10px;
+}
+.destaque-card-content span{
+    display:block;
+    font-weight:bold;
+    color:#4caf50;
+}
+
+/* =========================
+   AVISOS
+========================= */
+.avisos{
+    background:#fffde7;
+    border-left:5px solid #ffd700;
+    padding:20px;
+    margin:25px 0;
+}
+.avisos ul{
+    padding-left:20px;
+}
+.avisos li{
+    margin-bottom:10px;
+}
+
+/* =========================
+   HORÁRIOS
+========================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+}
+th{
+    background:#ececec;
+    color:#1a237e;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+footer{
+    background:#765e32;
+    /* color:#ccc; */
+     color: #fff;;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:768px){
+    .slide-content h2{font-size:1.8em}
+    .slide-content p{font-size:1.1em}
+    .destaque-card img{height:140px}
+    .header-content{
+        flex-direction:column;
+        gap:10px;
+    }
+    .logo{
+        height:50px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <img src="logodioce.png" alt="Logo da Diocese" class="logo">
+    <h1>Diocese de Benguela</h1>
+  </div>
+</header>
+<!-- =========================
+   NAVEGAÇÃO e SUBMENU
+========================= -->
+<nav>
+<ul>
+    <li><a href="#inicio">Início</a></li>
+
+    <li>
+        <a href="#">Cúria </a>
+        <ul>
+            <li><a href="#">Vigários Episcopais</a></li>
+            <li><a href="#">Colégio dos Consultores</a></li>
+            <li><a href="#">Conselho Presbiteral</a></li>
+            <li><a href="#">Reitores</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Sacerdotes </a>
+        <ul>
+            <li><a href="#">Clero Diocesano</a></li>
+            <li>
+                <a href="#">Clero Religioso </a>
+                <ul>
+                    <li><a href="#">Saletinos</a></li>
+                    <li><a href="#">Calabrianos</a></li>
+                    <li><a href="#">Espiritanos</a></li>
+                    <li><a href="#">Salesianos</a></li>
+                    <li><a href="#">Agostinianos</a></li>
+                    <li><a href="#">Verbitas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Religiosas </a>
+        <ul>
+            <li>
+                <!-- <a href="#">Congregações ▸</a> -->
+                <a href="#">Congregações </a>
+                <ul>
+                    <li><a href="#">Catarinas</a></li>
+                    <li><a href="#">Saletinas</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Comunidades </a>
+                <ul>
+                    <li><a href="#">Filhas de ....</a></li>
+                    <li><a href="#">Vicentinas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Secretariados </a>
+        <ul>
+            <li><a href="#">Pastoral Juvenil</a></li>
+            <li><a href="#">Pastoral Familiar</a></li>
+            <li><a href="#">Secretariado de Catequese</a></li>
+            <li><a href="#">Secretariado de Liturgia</a></li>
+            <li><a href="#">Cáritas</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Associações </a>
+        <ul>
+            <li><a href="#">Escutismo Católico</a></li>
+            <li><a href="#">Movimentos Marianos</a></li>
+            <li><a href="#">Movimentos Eucarísticos</a></li>
+            <li><a href="#">Promaica</a></li>
+            <li><a href="#">OMP</a></li>
+        </ul>
+    </li>
+
+     <li>
+        <a href="#">Instituições </a>
+        <ul>
+            <li><a href="#">Escolas Missionárias</a></li>
+            <li><a href="#">Institutos Politécnicos</a></li>
+            <li><a href="#">Seminários</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Paróquias </a>
+        <ul>
+            <li><a href="#">Lobito Norte</a></li>
+            <li><a href="#">Lobito Sul</a></li>
+            <li><a href="#">Benguela Norte</a></li>
+            <li><a href="#">Benguela Sul</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- CARROSSEL -->
+<section class="carousel">
+<div class="carousel-track">
+    <div class="carousel-slide" style="background-image:url('img/beng.jpg')">
+        <div class="slide-content">
+            <h2>Bem-vindo à Diocese</h2>
+            <p>Uma Igreja viva ao serviço da fé</p>
+            <a href="#horarios" class="btn btn-verde">Horários das Missas</a>
+        </div>
+    </div>
+    <div class="carousel-slide" style="background-image:url('img/beng02.jpg')">
+        <div class="slide-content">
+            <h2>Servir com Amor</h2>
+            <p>Pastorais e movimentos</p>
+            <a href="#pastorais"class="btn btn-laranja">Pastorais</a>
+        </div>
+    </div>
+    <div class="carousel-slide" style="background-image:url('img/beng03.jpg')">
+        <div class="slide-content">
+            <h2>Dízimo e Solidariedade</h2>
+            <p>A sua partilha sustenta a missão</p>
+            <a href="#cotribuir"class="btn btn-verde">Contribuir</a>
+        </div>
+    </div>
+</div>
+
+<button class="carousel-btn prev">&#10094;</button>
+<button class="carousel-btn next">&#10095;</button>
+<div class="carousel-dots"></div>
+</section>
+
+<main class="container" id="inicio">
+
+<!-- DESTAQUES DA SEMANA -->
+<section id="destaques">
+<h2>Destaques da Semana</h2>
+<div class="destaques-grid">
+    <div class="destaque-card">
+        <img src="img/centro pastoral.jpg" alt="Retiro Espiritual">
+        <div class="destaque-card-content">
+            <h3>Retiro Espiritual</h3>
+            <p>Momentos de oração e reflexão.</p>
+            <span>18 e 19 de Dezembro</span>
+        </div>
+    </div>
+    <div class="destaque-card">
+        <img src="img/centro pastoral.jpg" alt="Missa das Famílias">
+        <div class="destaque-card-content">
+            <h3>Missa das Famílias</h3>
+            <p>Celebração dedicada às famílias.</p>
+            <span>Domingo às 10h00</span>
+        </div>
+    </div>
+    <div class="destaque-card">
+        <img src="img/centro pastoral.jpg" alt="Ação Solidária">
+        <div class="destaque-card-content">
+            <h3>Ação Solidária</h3>
+            <p>Recolha de alimentos para os mais necessitados.</p>
+            <span>Toda a semana</span>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- AVISOS PAROQUIAIS -->
+<section id="avisos">
+<h2>Avisos Paroquiais</h2>
+<div class="avisos">
+<ul>
+    <li><strong>Retiro Espiritual:</strong> 18 e 19 de Dezembro, das 19h00 às 21h00.</li>
+    <li><strong>Confissões:</strong> Todas as quartas-feiras, das 15h00 às 17h00.</li>
+    <li><strong>Acção Solidária:</strong> Recolha de alimentos durante toda a semana.</li>
+</ul>
+</div>
+</section>
+
+<!-- HORÁRIOS -->
+<section id="horarios">
+<h2>Horários das Celebrações</h2>
+<table>
+<tr>
+    <th>Celebração</th>
+    <th>Dia</th>
+    <th>Hora</th>
+    <th>Observações</th>
+</tr>
+<tr>
+    <td>Santa Missa</td>
+    <td>Terça a Sexta</td>
+    <td>19h30</td>
+    <td>Capela de São José</td>
+</tr>
+<tr>
+    <td>Santa Missa</td>
+    <td>Sábado</td>
+    <td>18h00</td>
+    <td>Missa Vespertina</td>
+</tr>
+<tr>
+    <td>Santa Missa</td>
+    <td>Domingo</td>
+    <td>08h00 | 10h00 | 18h00</td>
+    <td>Missa das Famílias</td>
+</tr>
+</table>
+</section>
+
+</main>
+
+<footer>
+<p>Telefone: +244 923 000 000 | Email: diocese@benguela.ao</p>
+<p>&copy; 2025 Diocese de Benguela</p>
+</footer>
+
+<script>
+const track=document.querySelector('.carousel-track');
+const slides=document.querySelectorAll('.carousel-slide');
+const dotsContainer=document.querySelector('.carousel-dots');
+let index=0;
+
+slides.forEach((_,i)=>{
+    const dot=document.createElement('span');
+    dot.className='dot'+(i===0?' active':'');
+    dot.onclick=()=>goTo(i);
+    dotsContainer.appendChild(dot);
+});
+
+const dots=document.querySelectorAll('.dot');
+
+function goTo(i){
+    index=i;
+    track.style.transform=`translateX(-${index*100}%)`;
+    dots.forEach(d=>d.classList.remove('active'));
+    dots[index].classList.add('active');
+}
+
+document.querySelector('.next').onclick=()=>goTo((index+1)%slides.length);
+document.querySelector('.prev').onclick=()=>goTo((index-1+slides.length)%slides.length);
+
+setInterval(()=>goTo((index+1)%slides.length),5000);
+</script>
+
+</body>
+</html>
